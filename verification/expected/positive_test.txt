@@ -1,0 +1,2 @@
+positive-residual instances 9 SAT 3 UNSAT 6
+bounded labels, distinct inputs, exact inner-product bracketing, prescribed summaries, threshold, false relaxed winners and small perturbations passed

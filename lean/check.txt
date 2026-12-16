@@ -1,0 +1,28 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checked Ridge/Model.lean
+checked Ridge/Scale.lean
+checked Ridge/Rows.lean
+checked Ridge/Bounds.lean
+checked Ridge/Rounding.lean
+checked Ridge/Sound.lean
+checked Ridge/Witness.lean
+checked Ridge/Refit.lean
+checked Ridge/Gap.lean
+checked Ridge/Family.lean
+checked Ridge/Labels.lean
+checked Ridge/Screening.lean
+checked Ridge/Upper.lean
+checked Ridge.lean
+'Ridge.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Tail.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.linear_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Family.explicit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.approximation_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.positive_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.rowTag_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Screen.exact_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Screen.no_false_discard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Screen.linear_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Rebuilt 14 files and checked 12 axiom reports.

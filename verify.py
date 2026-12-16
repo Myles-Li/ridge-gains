@@ -1,0 +1,50 @@
+"""Verify the archived evidence offline. The timed benchmark is separate."""
+from pathlib import Path
+import csv, hashlib, os, re, subprocess, sys
+
+ROOT=Path(__file__).resolve().parent
+CHECKS=ROOT/"verification"
+DATA=ROOT/"benchmark"/"paths.csv"
+EXPECTED="992336959a6ab500456f7344a309d046a35a3f7d6baa26e5d60e156aa86321b7"
+
+def check_source():
+    src=(ROOT/"ridge-gains.typ").read_text(encoding="utf-8")
+    assert not re.search(r'[\u3400-\u9fff]',src)
+    assert not re.search(r'\bauthor\s*:',src,flags=re.I)
+    assert src.count("#pagebreak()")==12
+    assert set(re.findall(r"^#refentry\((\d+),",src,re.M))=={str(i) for i in range(1,15)}
+    assert re.findall(r"^#cap\((\d+)\)\[",src,re.M)==list("12345")
+    # These figures are derived independently from the archived checkpoint times in audit.py.
+    for ratio,wtl in [("0.730","11 / 0 / 5"),("0.932","3 / 10 / 3"),
+                      ("1.590","10 / 0 / 6"),("1.408","7 / 0 / 9")]:
+        assert f"[{ratio}],[{wtl}]" in src
+    for marker in ("1/(10^7 N^4)","1/(8N)","tau/1000","U_X>=1/12","U_X<=5/N",
+                   "4\\/7 approx 0.571","100\\/151 approx 0.662","484\\/763 approx 0.634"):
+        assert marker in src, marker
+
+def verify():
+    if not __debug__:
+        raise RuntimeError('Do not use Python optimization flags.')
+    check_source()
+    assert hashlib.sha256(DATA.read_bytes()).hexdigest()==EXPECTED
+    with DATA.open(encoding="utf-8-sig",newline="") as f:
+        rows=list(csv.DictReader(f))
+    primary=[r for r in rows if r["h"]=="128"]
+    assert len(primary)==16*9*9
+    assert {r["seed"] for r in primary}=={"60","61","62","63"}
+    assert all(float(r["lam"])==1 and int(r["m"])==256 for r in primary)
+    env=os.environ.copy()
+    for key in ["OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","OMP_NUM_THREADS","BLIS_NUM_THREADS","NUMEXPR_NUM_THREADS"]:
+        env[key]="1"
+    kw={"creationflags":subprocess.BELOW_NORMAL_PRIORITY_CLASS} if os.name=="nt" else {}
+    for name in ("audit","positive_test","recheck"):
+        print(f"\n--- {name} ---",flush=True)
+        test=subprocess.run([sys.executable,"-B","-X","utf8",str(CHECKS/(name+".py"))],
+                    cwd=CHECKS,env=env,check=True,encoding="utf-8",stdout=subprocess.PIPE,**kw)
+        print(test.stdout.strip(),flush=True)
+        expected=(CHECKS/"expected"/(name+".txt")).read_text(encoding="utf-8-sig")
+        if test.stdout.strip()!=expected.strip():
+            raise RuntimeError(f"{name} differs from its archived transcript.")
+    print("\nPASS. Source checks, checkpoint hash, and all three verification runs matched.")
+
+if __name__=="__main__": verify()

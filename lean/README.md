@@ -1,0 +1,36 @@
+# Lean verification of the ridge gain gap
+
+[Manuscript](../output/pdf/ridge-gains.pdf) · [Main theorem](Ridge/Gap.lean) · [Audit declarations](Audit.lean) · [Recorded run](check.txt)
+
+## Replay
+
+Use Lean 4.33.1 with the pinned mathlib revision in [lakefile.toml](lakefile.toml). From this directory, with Elan and Python 3.10 or newer available, run
+
+```sh
+lake exe cache get
+lake env python3 -B replay.py
+```
+
+The first command obtains mathlib's compiled dependencies. The second compiles each of the 14 local source files in dependency order using one Lean worker, writes the outputs to a fresh temporary directory and runs [Audit.lean](Audit.lean). The recorded run used the cached dependencies at the locked revisions. Only `propext`, `Classical.choice` and `Quot.sound` are allowed in the twelve reports. No data files, trained model or numerical solver are needed.
+
+For normal interactive development, use `lake build` followed by `lake env lean Audit.lean`. For the explicit serial replay with dependencies already on `LEAN_PATH`, run `python3 -B replay.py` directly with the pinned Lean executable on `PATH`.
+
+## Read the proof
+
+Theorem 1 compares two questions about a candidate whose generating weights are hidden. Could any nonnegative output vector fit the observations and achieve a high gain? Could one ReLU on the given inputs do so? [Gap.lean](Ridge/Gap.lean) proves the quantitative distinction at the level of individual candidates.
+
+* [Model](Ridge/Model.lean) defines signed literals, three-literal clauses, real hidden parameters, rectification, the tail rows of Table 3, both observed statistics and the trial denominator. The observed outputs are exactly 1 and 2. The lemma `normalize` shows why these fix the bias and first weight. The remaining weights are arbitrary reals. Tags can be any numbers in the closed unit interval.
+* [Scale](Ridge/Scale.lean) and [Labels](Ridge/Labels.lean) check the scales, the residual and label bounds given the row types and total masses, and the strictness and injectivity of the paper's tag values. There are $k$ sign coordinates including the switch, $m$ clauses, $M=8+4k+m$ switch groups and $N=5M$ observations. The hypotheses are $k\ge2$ and $M\ge48$.
+* [Witness](Ridge/Witness.lean) constructs exact feasible activations. [Refit](Ridge/Refit.lean) solves the two-variable minimization in the denominator and proves global optimality by completing squares. The fitted values on the two classes of rows are $b$ and $b+h$.
+* [Rows](Ridge/Rows.lean), [Bounds](Ridge/Bounds.lean), [Rounding](Ridge/Rounding.lean) and [Sound](Ridge/Sound.lean) treat every real completion. In place of the clipping argument in Section 6, the Lean proof directly bounds squares of the perturbed rows and uses the missing energy of a single sign pair. Every sign coordinate has magnitude at least $0.99$. For an unsatisfiable formula the switch must be low. Each group then costs at least two against every constant fit.
+* [Gap](Ridge/Gap.lean) assembles the statements. In `linear_gap`, the common tolerance $r$ can range from zero to $1/(10^7 N^4)$ for both the inner product and the **squared** norm. A positive low-gain candidate exists in every instance. A nonnegative tail always reaches $1/12$. A realizable candidate reaches that threshold exactly when the formula is satisfiable. The unsatisfiable upper bound applies to each compatible candidate, so the supremum is at most $5/N$.
+* [Family](Ridge/Family.lean) gives an explicit pair for every $N=5(48+d)$ with natural $d$. The pair has the same summary, and the same bound applied to both inputs must overestimate each low-side score by a factor exceeding $N/60$. The theorem `approximation_test` states the finite implication for a factor below $N/60$ in terms of all valid upper bounds. It avoids an assumption that a hidden optimizer is attained.
+* [Upper](Ridge/Upper.lean) proves the matching $1+2N$ factor by elementary inequalities for arbitrary finite real designs with row squared norms at most two, a unit sum-loss penalty, equal candidate energy and a common numerator. The comparison uses a minimizing trial for the reference column.
+
+## Explicit candidate pools
+
+[Screening](Ridge/Screening.lean) gives the general refit identity under the old normal equations and optimality of the auxiliary ridge fit. The proof of `exact_gain` bounds every refit and exhibits an attaining refit. For any positive penalty and any subset of rows, `no_false_discard` proves that a rejected candidate cannot win under any refit, including by an earlier index in a tie. The prefix and full auxiliary solutions may differ. This theorem assumes exact real arithmetic and the specified optimality conditions.
+
+## Boundaries
+
+The formal inputs are the grouped, normalized row expressions in the manuscript. The file defines the row maps directly. Translating them to a flat rational input matrix, counting encoding bits, checking the entire matrix construction against a generic data loader, and identifying its fitted residual with the grouped expressions remain mathematical steps in the paper. The tag and label lemmas are separate checks. The free-output interior argument, rival column, complexity classes, threshold certificates in Sections 7–9, and fixed-rank algorithms are outside this development. No statement here certifies floating-point execution, benchmark timings or generalization.

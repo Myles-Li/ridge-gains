@@ -1,0 +1,3 @@
+# Preserve the archived file hashes across operating systems.
+* -text
+*.pdf binary

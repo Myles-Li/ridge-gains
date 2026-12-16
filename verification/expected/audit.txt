@@ -1,0 +1,7 @@
+example: [Fraction(4, 7), Fraction(100, 151), Fraction(484, 763)]
+positive residual: energy and inner product identities, margins and dominance inequalities OK
+stationarity: 8 bordered systems incl. rank 0, tangent, disconnected pair, irrational multiplier, active face and dense B passed
+reuse / best 0.730290 budget W/T/L [11, 0, 5]
+reuse / simple 0.932108 budget W/T/L [3, 10, 3]
+reuse / frozen 1.590259 budget W/T/L [10, 0, 6]
+reuse / top8 1.408351 budget W/T/L [7, 0, 9]
