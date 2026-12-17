@@ -44,7 +44,7 @@ def build():
             head.line(left,h-48,right,h-48)
         head.line(left,48,right,48)
         head.setFont("Helvetica",8.5)
-        head.drawString(left,32,"Review draft   /   17 December 2026")
+        head.drawString(left,32,"Research draft   /   v1.1.0   /   17 December 2026")
         head.drawRightString(right,32,f"{i}   /   {len(writer.pages)}")
         head.showPage()
         head.save()

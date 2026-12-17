@@ -11,9 +11,9 @@ def check_source():
     src=(ROOT/"ridge-gains.typ").read_text(encoding="utf-8")
     assert not re.search(r'[\u3400-\u9fff]',src)
     assert not re.search(r'\bauthor\s*:',src,flags=re.I)
-    assert src.count("#pagebreak()")==12
-    assert set(re.findall(r"^#refentry\((\d+),",src,re.M))=={str(i) for i in range(1,15)}
-    assert re.findall(r"^#cap\((\d+)\)\[",src,re.M)==list("12345")
+    assert src.count("#pagebreak()")==17
+    assert set(re.findall(r"^#refentry\((\d+),",src,re.M))=={str(i) for i in range(1,19)}
+    assert re.findall(r"^#cap\((\d+)\)\[",src,re.M)==list("123456")
     # These figures are derived independently from the archived checkpoint times in audit.py.
     for ratio,wtl in [("0.730","11 / 0 / 5"),("0.932","3 / 10 / 3"),
                       ("1.590","10 / 0 / 6"),("1.408","7 / 0 / 9")]:
@@ -45,6 +45,36 @@ def verify():
         expected=(CHECKS/"expected"/(name+".txt")).read_text(encoding="utf-8-sig")
         if test.stdout.strip()!=expected.strip():
             raise RuntimeError(f"{name} differs from its archived transcript.")
-    print("\nPASS. Source checks, checkpoint hash, and all three verification runs matched.")
+    verify_certificates(env,kw)
+    print("\nPASS. Manuscript checks, archived measurements, mathematical tests and certificate replay matched.")
+
+
+def verify_certificates(env,kw):
+    from statistics import median
+    folder=ROOT/"certificates"
+    evidence=folder/"evidence"
+    run=subprocess.run([sys.executable,"-B","-X","utf8","audit.py"],cwd=folder,env=env,
+                       check=True,encoding="utf-8",stdout=subprocess.PIPE,**kw)
+    assert run.stdout.strip()==(evidence/"check.txt").read_text(encoding="utf-8").strip()
+    print(run.stdout.strip())
+    for name,verdict,status,count in [("accepted","ACCEPT",0,21),("rejected","REJECT",1,18),("close","ACCEPT",0,1)]:
+        p=subprocess.run([sys.executable,"-B","-X","utf8","packet.py",str(evidence/(name+".txt"))],
+                         cwd=folder,env=env,encoding="utf-8",stdout=subprocess.PIPE,**kw)
+        assert p.returncode==status and p.stdout.splitlines()==[verdict]*count
+    with (evidence/"uci.csv").open(encoding="ascii",newline="") as f:
+        rows=list(csv.DictReader(f))
+    src=(ROOT/"ridge-gains.typ").read_text(encoding="utf-8")
+    assert len(rows)==16
+    for key,label in [("concrete","Concrete"),("wine","White wine"),("power","Power plant"),("bike","Bike sharing")]:
+        part=[r for r in rows if r["dataset"]==key]
+        assert sorted(int(r["seed"]) for r in part)==[60,61,62,63]
+        totals=[sum(int(r[k]) for r in part) for k in ("m","skips","full_float","joint_ok")]
+        assert f"[{label}],[{totals[0]}],[{totals[1]}],[{totals[2]}],[{totals[3]} / 4]" in src
+    assert all(r["n"]=="96" and r["m"]=="16" and r["exact"]=="0" and r["joint_ok"]=="1"
+               and r["certified"]==r["float_index"] for r in rows)
+    for k in ("select_s","float_s"):
+        assert f"{1000*median(float(r[k]) for r in rows):.2f} ms" in src
+    assert (evidence/"uci-lean.txt").read_text().splitlines()==["ACCEPT"]*16
+    print("Table 6 replayed. No raw UCI samples were loaded.")
 
 if __name__=="__main__": verify()

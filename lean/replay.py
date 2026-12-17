@@ -7,11 +7,40 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 MODULES = ["Model", "Scale", "Rows", "Bounds", "Rounding", "Sound", "Witness",
-           "Refit", "Gap", "Family", "Labels", "Screening", "Upper"]
+           "Refit", "Gap", "Family", "Labels", "Screening", "Upper",
+           "Dual", "Robust", "Check", "Exact", "Activation", "BoxCheck", "Examples",
+           "Strict", "Close"]
 AUDIT = ["Ridge.normalize", "Ridge.Tail.minimum", "Ridge.linear_gap", "Ridge.threshold",
          "Ridge.indistinguishable", "Ridge.Family.explicit_gap", "Ridge.approximation_test",
          "Ridge.positive_labels", "Ridge.rowTag_inj", "Ridge.Screen.exact_gain",
-         "Ridge.Screen.no_false_discard", "Ridge.Screen.linear_upper"]
+         "Ridge.Screen.no_false_discard", "Ridge.Screen.linear_upper",
+         "Ridge.Cert.gap_identity",
+         "Ridge.Cert.lower",
+         "Ridge.Cert.residual_bound",
+         "Ridge.Cert.certify",
+         "Ridge.Cert.fixed_iff",
+         "Ridge.Cert.robust",
+         "Ridge.Check.margin_cast",
+         "Ridge.Check.sound",
+         "Ridge.Check.tight",
+         "Ridge.Check.complete_at_zero",
+         "Ridge.Cert.relu_transfer",
+         "Ridge.Cert.joint",
+         "Ridge.Check.box_cast",
+         "Ridge.Check.box_sound",
+         "Ridge.Check.Examples.close_pass",
+         "Ridge.Check.Examples.close_wins",
+         "Ridge.Check.Examples.first_tie",
+         "Ridge.Check.Examples.later_tie_rejected",
+         "Ridge.Check.Examples.excessive_rejected",
+         "Ridge.Cert.strict_box",
+         "Ridge.Cert.strict_iff",
+         "Ridge.Cert.zero_blocks_strict",
+         "Ridge.Cert.response",
+         "Ridge.Cert.refitted_lead",
+         "Ridge.Close.complete_squares",
+         "Ridge.Close.close_strict",
+         "Ridge.Close.close_flip"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -55,6 +84,13 @@ def main():
         for name, axioms in names:
             if set(axioms.split(", ")) - ALLOWED:
                 raise SystemExit("Unexpected dependencies in " + name)
+        for case, verdict, code, expected in [("accepted","ACCEPT",0,21),("rejected","REJECT",1,18)]:
+            file = ROOT.parent/"certificates"/"evidence"/(case+".txt")
+            proc = subprocess.run(["lean","-j1","--run","CheckPacket.lean",str(file)],
+                         cwd=ROOT,env=env,encoding="utf-8",stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            if proc.returncode != code or proc.stdout.splitlines() != [verdict]*expected:
+                raise SystemExit(f"Unexpected {case} replay. {proc.stdout[:500]}")
+            print(f"Packet replay {verdict} x {expected}")
     print(f"PASS. Rebuilt {len(sources)} files and checked {len(AUDIT)} axiom reports.")
 
 

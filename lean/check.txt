@@ -12,6 +12,15 @@ checked Ridge/Family.lean
 checked Ridge/Labels.lean
 checked Ridge/Screening.lean
 checked Ridge/Upper.lean
+checked Ridge/Dual.lean
+checked Ridge/Robust.lean
+checked Ridge/Check.lean
+checked Ridge/Exact.lean
+checked Ridge/Activation.lean
+checked Ridge/BoxCheck.lean
+checked Ridge/Examples.lean
+checked Ridge/Strict.lean
+checked Ridge/Close.lean
 checked Ridge.lean
 'Ridge.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ridge.Tail.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -25,4 +34,33 @@ checked Ridge.lean
 'Ridge.Screen.exact_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ridge.Screen.no_false_discard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ridge.Screen.linear_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS. Rebuilt 14 files and checked 12 axiom reports.
+'Ridge.Cert.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.margin_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.complete_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.relu_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.box_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.box_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.Examples.close_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.Examples.close_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.Examples.first_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.Examples.later_tie_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Check.Examples.excessive_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.strict_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.zero_blocks_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Cert.refitted_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Close.complete_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Close.close_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Close.close_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Packet replay ACCEPT x 21
+Packet replay REJECT x 18
+PASS. Rebuilt 23 files and checked 39 axiom reports.

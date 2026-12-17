@@ -1,0 +1,9 @@
+Label-only strict tests: 240 decisions, 114 strict, 126 verified challenges.
+Exact fixed-witness minimum at a label corner. Joint corners verified: 64
+offset zero winner 0 full float 2 exact refits 2
+offset 2^-55 winner 1 full float 2 exact refits 0
+offset 2^-250 winner 1 full float 2 exact refits 2
+offset 2^-1074 winner 1 full float 2 exact refits 2
+Independent rational sample-space comparisons: 128 pools, 558 candidates.
+Extreme penalties, invalid inputs, zero features, duplicated columns and ties passed.
+Cross-check cases: 21 accept, 18 reject.

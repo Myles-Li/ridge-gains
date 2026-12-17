@@ -1,4 +1,4 @@
-# Lean verification of the ridge gain gap
+# Lean verification of ridge gains and decision certificates
 
 [Manuscript](../output/pdf/ridge-gains.pdf) · [Main theorem](Ridge/Gap.lean) · [Audit declarations](Audit.lean) · [Recorded run](check.txt)
 
@@ -11,7 +11,7 @@ lake exe cache get
 lake env python3 -B replay.py
 ```
 
-The first command obtains mathlib's compiled dependencies. The second compiles each of the 14 local source files in dependency order using one Lean worker, writes the outputs to a fresh temporary directory and runs [Audit.lean](Audit.lean). The recorded run used the cached dependencies at the locked revisions. Only `propext`, `Classical.choice` and `Quot.sound` are allowed in the twelve reports. No data files, trained model or numerical solver are needed.
+The first command obtains mathlib's compiled dependencies. The second compiles each of the 23 library source files in dependency order using one Lean worker, writes the outputs to a fresh temporary directory and runs [Audit.lean](Audit.lean). The recorded run used the cached dependencies at the locked revisions. Only `propext`, `Classical.choice` and `Quot.sound` are allowed in the 39 reports. The replay also runs the Lean packet reader on the included synthetic certificates. No raw datasets, trained model or numerical solver are needed.
 
 For normal interactive development, use `lake build` followed by `lake env lean Audit.lean`. For the explicit serial replay with dependencies already on `LEAN_PATH`, run `python3 -B replay.py` directly with the pinned Lean executable on `PATH`.
 
@@ -30,6 +30,15 @@ Theorem 1 compares two questions about a candidate whose generating weights are 
 ## Explicit candidate pools
 
 [Screening](Ridge/Screening.lean) gives the general refit identity under the old normal equations and optimality of the auxiliary ridge fit. The proof of `exact_gain` bounds every refit and exhibits an attaining refit. For any positive penalty and any subset of rows, `no_false_discard` proves that a rejected candidate cannot win under any refit, including by an earlier index in a tie. The prefix and full auxiliary solutions may differ. This theorem assumes exact real arithmetic and the specified optimality conditions.
+
+## Numerical decisions and uncertainty
+
+* [Dual](Ridge/Dual.lean) proves the primal–dual gap by expansion, the strong-convexity residual bound, and the finite comparison with the tie rule (Theorem 4). The fit and dual vectors are arbitrary.
+* [Robust](Ridge/Robust.lean) proves the exact minimum over label boxes for fixed witnesses (Theorem 5). [Activation](Ridge/Activation.lean) extends the sufficient condition to activation errors while H and the positive penalty stay fixed.
+* [Check](Ridge/Check.lean) and [BoxCheck](Ridge/BoxCheck.lean) lift executable rational tests to all real refits and perturbations. [Exact](Ridge/Exact.lean) proves completeness at zero radius given exact normal-equation witnesses for the rivals and a sufficiently good primal fit. The solver that obtains them is external.
+* [Strict](Ridge/Strict.lean) proves the ratio comparison (Theorem 6) under a verified positive denominator, the two linear inequalities and a matching point. The link to fully refitted loss uses the specified normal equations and optimality assumptions. The procedure that searches for the ratio is checked separately in Python.
+* [Examples](Ridge/Examples.lean) verifies rational acceptance and rejection on the two-row example. [Close](Ridge/Close.lean) proves the near-quarter stability bracket and the actual reversal by completing squares in the original loss.
+* [CheckPacket](CheckPacket.lean) runs the checker on decoded data. The [packet instructions](../certificates/README.md) detail what is and is not covered. The log distinguishes Lean source elaboration, axiom reports and execution of test packets. It is not a replay by a second kernel.
 
 ## Boundaries
 

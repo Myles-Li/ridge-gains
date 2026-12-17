@@ -4,6 +4,21 @@
 
 When a ridge model adds a feature and refits all output coefficients, two candidates with the same frozen score can end up on opposite sides of a competitor. Which candidates can we safely discard before a full comparison?
 
+## Verified decisions in v1.1.0
+
+[Run the numerical checker](certificates/README.md) · [Soundness proof](lean/Ridge/BoxCheck.lean) · [Stability example](lean/Ridge/Close.lean) · [v1.0.0](https://github.com/Myles-Li/ridge-gains/tree/v1.0.0)
+
+A tiny difference in scores need not make a decision sensitive to labels. With a penalized constant, labels $(2,1)$ and penalty one, the columns $(1,0)$ and $(1,2^{-55})$ have gains that round to the same binary64 value. The second column wins even if **each label changes by up to $1/4-10^{-16}$**. At the shift $(1/4,-1/4)$ the first column strictly wins. Lean checks both comparisons directly against all refits.
+
+Sections 12–15 of the 18-page manuscript give a rational certificate for a proposed winner, joint label and activation error bounds, and a second test for strict leadership under label changes. For a quick check with Python 3.10 or newer, run
+
+```sh
+python -B certificates/example.py
+python -B certificates/stability.py
+```
+
+On 16 small one-step UCI trials the checker certified every index with the measured activation errors and a simultaneous label allowance of $2^{-20}$. The reference selector took a median 30.77 ms versus 0.73 ms for direct floating-point refits. The original Table 5 timings below still describe the heuristic benchmark. The checker is a separate implementation.
+
 ## Try the three-row example
 
 Run [demo.py](demo.py) with Python 3.10 or newer. It uses exact fractions and the standard library.
@@ -41,7 +56,7 @@ The [main theorem](lean/Ridge/Gap.lean) gives a gain of at least $1/12$ on the s
 | How large can the factor be with exact summaries and bounded row norms? | [`Ridge.Screen.linear_upper`](lean/Ridge/Upper.lean) |
 | Can the prefix rule discard a winning refit or an earlier tie? | [`Ridge.Screen.no_false_discard`](lean/Ridge/Screening.lean) |
 
-The [formalization notes](lean/README.md) record assumptions, scope and replay instructions. The proof starts from the normalized ReLU rows of Table 3. The paper's bit-complexity arguments, including NP-completeness, remain outside the formalization.
+The [formalization notes](lean/README.md) record assumptions, scope and replay instructions. The gap proof starts from the normalized ReLU rows of Table 3. The numerical certificates apply to explicitly supplied finite pools. The paper's bit-complexity arguments, including NP-completeness, remain outside the formalization.
 
 ## Check the computational evidence
 

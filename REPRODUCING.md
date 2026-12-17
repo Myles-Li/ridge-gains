@@ -2,7 +2,7 @@
 
 [Manuscript](output/pdf/ridge-gains.pdf) · [Editable Typst source](ridge-gains.typ) · [Verification log](verification/run-log.txt) · [Archived checkpoints](benchmark/paths.csv)
 
-Research draft, 17 December 2026. The [Lean project](lean/README.md) has a separate replay command and a [recorded kernel audit](lean/check.txt). All paths below are relative to this directory.
+Research draft v1.1.0, 17 December 2026. The [Lean project](lean/README.md) has a separate replay command and a [recorded kernel audit](lean/check.txt). All paths below are relative to this directory.
 
 ## Reproduce the checks
 
@@ -12,7 +12,7 @@ Use Python 3.13 with SymPy 1.14.0 as specified in [requirements-checks.txt](requ
 python -B -X utf8 verify.py
 ```
 
-This offline command checks source markers, the archived CSV hash, and three scripts against the transcripts in [verification/expected](verification/expected). It uses a single CPU process at a time. No raw dataset or PDF tool is needed.
+This offline command checks source markers, the archived CSV hash, and three original scripts against the transcripts in [verification/expected](verification/expected). It also runs the [numerical certificate audit](certificates/audit.py), checks both sets of synthetic packets and recomputes Table 6 counts and times from the archived rows. It uses a single CPU process at a time. No raw dataset or PDF tool is needed.
 
 | Script | Coverage |
 |---|---|
@@ -37,4 +37,8 @@ The builder writes [output/pdf/ridge-gains.pdf](output/pdf/ridge-gains.pdf). The
 
 The [benchmark protocol](benchmark/PROTOCOL.md) lists the data identifiers, archive hashes, split logic, timing boundaries and optional rerun procedure. Replaying Table 5 reads the archived trials. It does not measure new runtimes. Only the width-128 trials enter the table.
 
-The [checkpoint CSV](benchmark/paths.csv) has SHA-256 `992336959a6ab500456f7344a309d046a35a3f7d6baa26e5d60e156aa86321b7`. The bundle manifest covers the supplied files before any local rebuild. Research attribution, data credits and disclosure appear on page 13.
+The [checkpoint CSV](benchmark/paths.csv) has SHA-256 `992336959a6ab500456f7344a309d046a35a3f7d6baa26e5d60e156aa86321b7`. The bundle manifest covers the supplied files before any local rebuild. Research attribution, data credits and disclosure appear on page 18.
+
+## Numerical certificates
+
+See the [checker instructions](certificates/README.md) for the exact decision test, the optional Table 6 rerun and the limits of the verification. The archived Lean reports in [check.txt](lean/check.txt) are regenerated separately by [replay.py](lean/replay.py).

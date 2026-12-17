@@ -44,7 +44,7 @@
 #block(width:100%,inset:(x:8pt))[
 #set text(size:10.8pt)
 #set par(leading:.55em)
-#emphlabel[Abstract.]When a feature enters a ridge regression, refitting the existing coefficients can change which candidate wins. We bound the gain from a new rectified linear unit (ReLU) when only some activations are observed. The remaining entries are summarized by their inner product with the residual and their squared norm. Allowing arbitrary nonnegative completions can inflate the sharp upper bound by a factor linear in the sample size $N$. Even with the input matrix, a polynomial-time algorithm guaranteeing a one-sided $o(N)$ factor would imply P = NP. The construction uses two penalized existing features, strictly positive residuals, bounded labels, and a feasible candidate on both sides of the gap. A spectral bound matches the order of the gap. We give NP-completeness results for exact comparisons and polynomial-time algorithms under two different rank restrictions. The hardness results concern hidden candidate parameters. We separately evaluate a screening rule for explicit candidate pools.
+#emphlabel[Abstract.]When a feature enters a ridge regression, refitting the existing coefficients can change which candidate wins. We bound the gain from a new rectified linear unit (ReLU) when only some activations are observed. The remaining entries are summarized by their inner product with the residual and their squared norm. Allowing arbitrary nonnegative completions can inflate the sharp upper bound by a factor linear in the sample size $N$. Even with the input matrix, a polynomial-time algorithm guaranteeing a one-sided $o(N)$ factor would imply P = NP. The construction uses two penalized existing features, strictly positive residuals, bounded labels, and a feasible candidate on both sides of the gap. A spectral bound matches the order of the gap. We give NP-completeness results for exact comparisons and polynomial-time algorithms under two different rank restrictions. The hardness results concern hidden candidate parameters. For explicit pools we give a rational certificate for the selected index under label and activation errors. A second test decides strict leadership under label changes after refitting.
 ]
 #v(13pt)
 
@@ -66,7 +66,7 @@ $ G(z) = (r^tr z)^2 / (1+norm(z)^2 - (sum_i z_i)^2/4). $
 
 All three columns come from the same two-dimensional inputs. On row $i=0,1,2$, use $(i,i^2)$ and take the positive parts of $2 i-i^2$, $1.3i-0.5i^2$, and $1.1(1-i)$, respectively. A rule that discards the feature on this evidence would fail in case B.
 
-This example raises two distinct questions. How much does a bound improve when it uses the geometry of the input rows? How hard is it to compute that improvement when the parameters that generated the feature are hidden? We answer both in the worst case and return to explicit feature pools in Section 11.
+This example raises two distinct questions. How much does a bound improve when it uses the geometry of the input rows? How hard is it to compute that improvement when the parameters that generated the feature are hidden? We answer both in the worst case and return to explicit feature pools in Sections 11–15.
 
 #pagebreak()
 = 2. What the screening rule can see
@@ -337,7 +337,105 @@ The budget for each pair was the time for eight frozen-ranking steps. We replaye
 Prefix reuse matched the full-batch choice in all 128 steps. The timed code used double precision and a heuristic margin. The savings came from screening and reuse, without computing $U_X$. At equal time, reuse lost to the top-eight method in nine of sixteen pairs. The four datasets and short trajectories give no basis for a general training-speed or predictive advantage.
 
 #pagebreak()
-= 12. Related work and scope
+= 12. Certifying a decision after a floating-point fit
+
+The timing experiment in Section 11 used a tolerance. We now ask a different question. Can an independent checker accept a particular winner even if the numerical solver gives no error guarantee? It suffices to exhibit a fit for the winner and a lower bound on the loss of each rival. The fits and bounds can come from different algorithms.
+
+== 12.1. A lower bound from any vector
+
+Write $F_(z)(w,a)$ for the augmented loss with old coefficients $w$, new coefficient $a$ and residual $u=y-H w-a z$. Specifically, $F_(z)(w,a)=norm(u)^2+lambda(norm(w)^2+a^2)$. For any real vector $b$ of length $N$, define
+$ L_(z)(b)=2y^tr b-norm(b)^2-(norm(H^tr b)^2+(z^tr b)^2)/lambda . $
+Expanding squares gives the exact primal–dual gap
+$ lambda (F_(z)(w,a)-L_(z)(b)) = lambda norm(u-b)^2 + norm(H^tr b-lambda w)^2 + (z^tr b-lambda a)^2 . $
+Thus $L_(z)(b)$ bounds every refit from below. At $b=u$ the last two squares divided by $lambda$ bound the excess loss using only the errors in the normal equations. This is the strong convexity estimate for ridge regression. The identity also allows a cheaper, freely chosen $b$.
+
+#statement[#emphlabel[Theorem 4 (decision certificate).]Fix a proposed winner $j$, a fit $(w,a)$ for it and a vector $b_i$ for each rival $i$. Put $g_i=L_(z_i)(b_i)-F_(z_j)(w,a)$. If every $g_i$ is positive, allowing zero only when $j<i$, the index $j$ wins after all output coefficients are refitted.]
+
+The optimal loss for $j$ is at most its exhibited loss. Every rival's optimal loss is at least its exhibited lower bound. These two inequalities preserve the specified tie rule. Exact optimal coefficients and their residuals make all the bounds tight, so the certificate also covers true ties. #qed
+
+== 12.2. Selective recovery
+
+The reference implementation first proposes a dual vector using the old residual with a correction on a subset of rows. Promising candidates receive a full floating-point refit. We recompute the loss and dual values exactly on stored rational inputs. If the best exhibited loss decreases, a rival already eliminated against it stays eliminated, subject to the index rule. Unresolved comparisons can use exact rational refits. The checker then validates every rival against the final winner. A solver failure can cost time without invalidating the test.
+
+This use of duality follows a standard approach to regularized objectives #refs[15]. Gap Safe methods screen variables in sparse models #refs[16]. Our decision compares separately augmented models, each with its own dual vector.
+
+#pagebreak()
+= 13. What survives a change in the data?
+
+A decision can be reliable at the stored inputs but fragile under measurement or rounding errors. We first keep the witnesses of Theorem 4 fixed. Write $u=y-H w-a z_j$ and let $d$ change the labels with $abs(d_k)<=r$ independently for each row.
+
+== 13.1. A sharp test for fixed witnesses
+
+#statement[#emphlabel[Theorem 5 (label box).]For a fixed rival $i$, the smallest value of the certificate margin over the label box is
+$ g_i-2r norm(b_i-u)_1-N r^2 . $
+Testing these adjusted margins with the same tie rule is necessary and sufficient for these witnesses to work throughout the box.]
+
+Changing $y$ to $y+d$ adds $2(b_i-u)^tr d-norm(d)^2$ to the margin. Each term is minimized by taking $d_k$ at the endpoint opposite the sign of $(b_i-u)_k$. Either endpoint works at zero. The minimizing corner may depend on the rival. #qed
+
+A failed test leaves open whether the index changes. Even the incumbent's optimal fit can move substantially when the labels change. Section 14 allows that movement.
+
+== 13.2. Errors in the candidate columns
+
+Suppose every entry of column $z_i$ may also change by up to $t_i>=0$. Keep $H$ and $lambda$ fixed. With $gamma=abs(a)t_j$ and $h_i=t_i norm(b_i)_1$, subtract a further
+$ 2 gamma (norm(u)_1 + N r)+ N gamma^2 + (2 abs(z_i^tr b_i)h_i+h_i^2)/lambda $
+from the margin in Theorem 5. Passing the resulting test suffices for the joint box.
+
+Indeed, the winner's residual changes by at most $gamma$ per entry in addition to the label shift. Expanding the squares bounds the extra primal loss by the first two terms. On the dual side, the dot product with the rival changes by at most $h_i$, giving the last term. This combination can be conservative. The ReLU map is 1-Lipschitz, so a certified preactivation error also bounds the output error. Earlier work treats dictionary perturbations in sparse screening #refs[17].
+
+== 13.3. What is checked
+
+Multiplying all margins by $lambda>0$ removes division. The Lean checker evaluates these comparisons over rationals and proves the accepted conclusion over real perturbations and real refits. It takes the error radii as inputs. A separate calculation must justify those radii for any chosen data pipeline. The guarantee does not assume that a particular matrix kernel implements a rounding model.
+
+#pagebreak()
+= 14. Strict leadership after reoptimization
+
+What if the certificate in Section 13 fails? With fixed columns a second test decides whether the incumbent retains a *strict* lead throughout a label box. Unlike the previous test, this calculation can require exact auxiliary solves for the entire pool.
+
+== 14.1. Reducing a pair to linear forms
+
+Let $P$ be as in Section 2. For an incumbent and a rival write $f=P z_j$, $g=P z_i$, $A=D(z_j)$ and $B=D(z_i)$. By symmetry, their scores at labels $x$ are $(f^tr x)^2/A$ and $(g^tr x)^2/B$. Negate $f$ if necessary to make $f^tr y>=0$. Write
+$ m(v)=v^tr y-r norm(v)_1 . $
+This is the smallest $v^tr x$ over the box. When $m(f)<=0$, some point of the box makes the incumbent's score zero, which rules out strict leadership against any rival. Otherwise $f^tr x$ is positive everywhere.
+
+#statement[#emphlabel[Theorem 6 (ratio certificate).]Suppose $m(f)>0$. For $t>=0$, check $m(t f+g)>=0$ and $m(t f-g)>=0$. If also some point $x_*$ in the box satisfies $abs(g^tr x_*)=t f^tr x_*$, the incumbent beats this rival strictly throughout the box if and only if $A t^2<B$.]
+
+The two linear tests give $abs(g^tr x)<=t f^tr x$ everywhere. Equality at the supplied point shows that the maximum absolute ratio equals $t$. Squaring and comparing the two gains proves both directions. When the scalar comparison fails, $x_*$ gives a tie or a reversal. A tie may preserve the original index. #qed
+
+== 14.2. Finding a witness with rational arithmetic
+
+Start at $t=0$. For each sign $s$ in $\{-1,1\}$, maximize $(s g-t f)^tr x$ by taking each coordinate at the endpoint selected by its coefficient. Take the better of the two corners. If the maximum is zero, both linear tests pass and this corner attains equality. Otherwise replace $t$ with $abs(g^tr x)/(f^tr x)$ at that corner.
+
+This is a finite fractional-programming iteration #refs[18]. Each update increases $t$ strictly. After one update it is an attained corner ratio, so subsequent maxima cannot be negative. Finitely many corner ratios imply termination. Our code checks the inequalities and the attaining point again. The Lean theorem checks their mathematical implication. The search loop itself is outside the formalization.
+
+#pagebreak()
+= 15. A near tie and a numerical audit
+
+== 15.1. A score difference can be a poor measure of stability
+
+Fit a penalized constant to labels $(2,1)$ at $lambda=1$. Compare $(1,0)$ and $(1,t)$ for $t=2^(-55)$. Their exact gains differ by about $6.66 times 10^(-18)$ in favor of the second column. Both gains round to the same binary64 number. Yet the winner can survive a substantial change in either label.
+
+#statement[#emphlabel[Two-row result.]For every pair of labels $(x,y)$ with $abs(x-2),abs(y-1)<=1/4-10^(-16)$, the second column strictly wins. At $(9/4,3/4)$ the first column strictly wins.]
+
+For a column $(1,s)$, completing squares in the two output coefficients gives a gain of $(q+s u)^2/(3(5-2s+2s^2))$, where $q=2x-y$ and $u=2y-x$. The second column wins exactly when
+$ 2q(q+5u) + t(5u^2-2q^2)>0 . $
+Throughout the smaller box $2<=q<=4$ and $q+5u=3(3y-x)>=12 times 10^(-16)$. The positive term dominates even $32t$. At the specified corner $q+5u=0$ and the remaining term is negative. Lean proves both comparisons from the original squared loss, with refitting. This brackets the critical radius to within $10^(-16)$.
+
+== 15.2. Auditing the checker on stored inputs
+
+We also ran a small one-step audit, separate from Table 5. Each trial used 96 standardized training rows, an intercept and raw input columns as the old features, 16 fresh ReLUs and $lambda=1$. For each ReLU we recomputed the exact activation from the stored standardized inputs, weights and bias. The maximum discrepancy per candidate supplied its radius $t_i$. The label radius was $2^(-20)$ in standardized units.
+
+#cap(6)[Four seeds per source. Skips count avoided full floating-point candidate refits. The last column counts accepted joint certificates.]
+#tab((1.95fr,.9fr,.8fr,1fr,1.05fr),
+ [*Source*],[*Pool total*],[*Skips*],[*Full fits*],[*Accepted*],
+ [Concrete],[64],[46],[18],[4 / 4],
+ [White wine],[64],[41],[23],[4 / 4],
+ [Power plant],[64],[41],[23],[4 / 4],
+ [Bike sharing],[64],[38],[26],[4 / 4],
+)
+All winners agreed with direct binary64 refits. No exact refit was needed. The Lean executable accepted all 16 certificates. The reference selector still checks every rival. Median time was 30.77 ms versus 0.73 ms for direct numerical refits. These single-run figures exclude data preparation, activation-error estimation and Lean replay. The audit establishes reliability on these inputs and offers no speed advantage.
+
+#pagebreak()
+= 16. Related work and scope
 
 == Forward selection and safe screening
 
@@ -385,8 +483,28 @@ Which additional statistics improve worst-case screening at low cost? The reduct
 #refentry(13,"https://optimization-online.org/wp-content/uploads/2026/01/Polynomial_04_21-1.pdf#page=25")[S. Han, L. Li and Y. Li. A geometric perspective on polynomially solvable convex maximization. 2026. §6.1.1, Proposition 12 and Corollary 2, linked manuscript.]
 #refentry(14,"https://mlanthology.org/iclr/2018/arora2018iclr-understanding/")[R. Arora, A. Basu, P. Mianjy and A. Mukherjee. Understanding deep neural networks with rectified linear units. _ICLR_, 2018.]
 
+#refentry(15,"https://jmlr.org/papers/v14/shalev-shwartz13a.html")[S. Shalev-Shwartz and T. Zhang. Stochastic dual coordinate ascent methods for regularized loss minimization. _JMLR_ 14, 567–599, 2013.]
+#refentry(16,"https://proceedings.mlr.press/v37/fercoq15.html")[O. Fercoq, A. Gramfort and J. Salmon. Mind the duality gap: safer rules for the Lasso. _ICML_, PMLR 37, 333–342, 2015.]
+#refentry(17,"https://arxiv.org/abs/1812.06635")[C. F. Dantas and R. Gribonval. Stable safe screening and structured dictionaries for faster $ell_1$ regularization. arXiv:1812.06635v3, 2019.]
+#refentry(18,"https://doi.org/10.1287/mnsc.13.7.492")[W. Dinkelbach. On nonlinear fractional programming. _Management Science_ 13, 492–498, 1967.]
+
+#pagebreak()
+= Verification and reproducibility
+
+== What Lean checks
+
+The accompanying source uses Lean 4.33.1 and a pinned mathlib revision. The verification log lists the declarations audited for axiom dependencies. The following distinctions matter when interpreting these checks.
+
+#emphlabel[Theorem 1.]The proof starts from the normalized row expressions of Table 3. It checks the score separation over real weights, the specified absolute tolerances, the two-variable denominator minimization and an explicit family with identical summaries. Separate lemmas check numerical side conditions and the linear-order upper bound. The translation to a binary-encoded input matrix, the complexity classifications and the algorithms of Sections 7–10 remain arguments in the text.
+
+#emphlabel[Explicit weights.]Section 11's subset bound and tie rule are verified under the stated optimality assumptions. Theorems 4 and 5 are supported by the primal–dual identity, a worst-case label calculation and the soundness of rational decision functions over real refits. These functions can reject inconclusive witnesses. The joint test in Section 13 also permits independent per-column activation errors.
+
+#emphlabel[Reoptimization.]Theorem 6 uses the linear tests and an attaining point as hypotheses. The formal development links the response vectors to the ridge gains under the normal equations and optimality conditions. The two-row result in Section 15 is checked directly, without assumptions about a numerical optimizer.
+
+#emphlabel[Software boundary.]The Lean parser, external solver, Python implementation, timing measurements and standardization pipeline have no end-to-end verification. A machine check of a decoded certificate concerns the exact rational inputs it contains. The user of a certificate must also verify that it represents the intended data and uncertainty set.
+
 == Data and reproducibility
-#note[Table 5 uses four datasets from the UCI Machine Learning Repository under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0]. We standardized features and targets using training statistics. The data sources are #link("https://doi.org/10.24432/C5PK67")[Yeh, Concrete Compressive Strength (1998)], #link("https://doi.org/10.24432/C56S3T")[Cortez et al., Wine Quality (2009), white wine only], #link("https://doi.org/10.24432/C5002N")[Tfekci and Kaya, Combined Cycle Power Plant (2014), first sheet], and #link("https://doi.org/10.24432/C5W894")[Fanaee-T, Bike Sharing (2013), hourly observations]. For Bike Sharing we removed the row identifier, date, and both component counts. The accompanying archive includes the checkpoint records, verification scripts, and benchmark code.]
+#note[Tables 5 and 6 use four datasets from the UCI Machine Learning Repository under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0]. We standardized features and targets using training statistics. The data sources are #link("https://doi.org/10.24432/C5PK67")[Yeh, Concrete Compressive Strength (1998)], #link("https://doi.org/10.24432/C56S3T")[Cortez et al., Wine Quality (2009), white wine only], #link("https://doi.org/10.24432/C5002N")[Tfekci and Kaya, Combined Cycle Power Plant (2014), first sheet], and #link("https://doi.org/10.24432/C5W894")[Fanaee-T, Bike Sharing (2013), hourly observations]. For Bike Sharing we removed the row identifier, date, and both component counts. The archive includes checkpoint records, aggregate audit measurements, scripts and synthetic certificates. Table 6 uses seeds 60–63. Real-data packets can be generated locally from the cited archives.]
 
 == Contributions and disclosure
-#note[An internal research discussion suggested the weights $(3,1,1,1)$ and auxiliary constraints in the positive-residual construction. The present argument combines them with free outputs, perturbation estimates, and a finite certificate for exact comparisons. Generative AI assisted with derivations, literature searches, drafting, computation and Lean proofs. The accompanying Lean code verifies the score gap in Theorem 1 for the normalized rows of Table 3, the matching order bound and the real-arithmetic screening rule. The complexity classifications and floating-point implementation remain outside this formalization. The manuscript has not undergone external peer review.]
+#note[An internal research discussion suggested the weights $(3,1,1,1)$ and auxiliary constraints in the positive-residual construction. The present argument combines them with free outputs, perturbation estimates, and a finite certificate for exact comparisons. Generative AI assisted with derivations, literature searches, drafting, computation and Lean proofs. The new certificates apply established duality and fractional programming to a finite refit comparison. We make no priority claim for those general techniques. The manuscript has not undergone external peer review.]
