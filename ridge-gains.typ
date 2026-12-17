@@ -508,3 +508,7 @@ The accompanying source uses Lean 4.33.1 and a pinned mathlib revision. The veri
 
 == Contributions and disclosure
 #note[An internal research discussion suggested the weights $(3,1,1,1)$ and auxiliary constraints in the positive-residual construction. The present argument combines them with free outputs, perturbation estimates, and a finite certificate for exact comparisons. Generative AI assisted with derivations, literature searches, drafting, computation and Lean proofs. The new certificates apply established duality and fractional programming to a finite refit comparison. We make no priority claim for those general techniques. The manuscript has not undergone external peer review.]
+
+#note[*Dataset publication credits.* Concrete data © Prof. I-Cheng Yeh. See Yeh, _Cement and Concrete Research_ 28, 1797–1808 (1998), Cortez et al., _Decision Support Systems_ 47, 547–553 (2009), Tüfekci, _International Journal of Electrical Power & Energy Systems_ 60, 126–140 (2014), Kaya, Tüfekci and Gürgen, ICETCEE, 13–18 (2012), and Fanaee-T and Gama, _Event labeling combining ensemble detectors and background knowledge_, #box[doi:10.1007/s13748-013-0040-3].]
+
+#note[*License.* The original text, figures and tables of this paper are licensed under #link("https://creativecommons.org/licenses/by/4.0/")[Creative Commons Attribution 4.0 International]. Credit this title and version, link the ridge-gains project and license, and indicate changes. Third-party material retains its own terms.]

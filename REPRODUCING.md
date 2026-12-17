@@ -1,6 +1,6 @@
 # Exact Screening and Approximation Limits for Ridge Gains from Partial ReLU Activations
 
-[Manuscript](output/pdf/ridge-gains.pdf) · [Editable Typst source](ridge-gains.typ) · [Verification log](verification/run-log.txt) · [Archived checkpoints](benchmark/paths.csv)
+[Manuscript](output/pdf/ridge-gains.pdf) · [Editable Typst source](ridge-gains.typ) · [Verification log](verification/run-log.txt) · [Archived checkpoints](benchmark/paths.csv) · [Licenses and credits](LICENSING.md)
 
 Research draft v1.1.0, 17 December 2026. The [Lean project](lean/README.md) has a separate replay command and a [recorded kernel audit](lean/check.txt). All paths below are relative to this directory.
 

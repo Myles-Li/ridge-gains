@@ -69,4 +69,10 @@ python -B -X utf8 verify.py
 
 The checks replay exact examples, symbolic identities, finite reductions and recorded measurements. The [expected output](verification/run-log.txt) is included. The manuscript is a research draft without external peer review. See [REPRODUCING.md](REPRODUCING.md) for coverage and limits.
 
-Raw datasets are excluded. The [protocol](benchmark/PROTOCOL.md) gives attribution, source links, transformations and archive hashes. The manuscript lists related work, contributions and the use of generative AI. The manuscript and code have no project license in this version.
+Raw datasets are excluded. The [protocol](benchmark/PROTOCOL.md) gives attribution, source links, transformations and archive hashes. The manuscript lists related work, contributions and the use of generative AI.
+
+## Licensing
+
+Original Python programs and Lean proof sources use the [MIT License](LICENSE). The original manuscript, documentation text, figures, charts and tables use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the title and version, link the project and license, and note changes.
+
+See [Licensing and attribution](LICENSING.md) for a suggested citation, the treatment of experimental records and synthetic examples, and third-party exceptions. The [dataset credits](benchmark/PROTOCOL.md#dataset-credits) remain separate.

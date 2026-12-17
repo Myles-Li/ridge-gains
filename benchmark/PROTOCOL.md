@@ -25,6 +25,17 @@ All four UCI data pages specify [CC BY 4.0](https://creativecommons.org/licenses
 
 [refit.py](refit.py) drops the Bike Sharing identifier, date, casual count and registered count. The first 80% of the chronology supplies the training rows for that dataset. Other sources use random row splits. Training is capped at 4,096 rows. Training means and standard deviations standardize inputs and targets. No held-out response informs selection.
 
+## Dataset credits
+
+The UCI pages link the four datasets to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their creators supply the data licenses independently of the [project licenses](../LICENSING.md). The source archives are not bundled. The table above identifies the subsets and archive hashes. The following credits retain the notices and publication references requested in the source archives.
+
+* **[Concrete Compressive Strength](https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength)** — Data copyright © Prof. I-Cheng Yeh. I.-C. Yeh, [Modeling of strength of high-performance concrete using artificial neural networks](https://doi.org/10.1016/S0008-8846%2898%2900165-3), *Cement and Concrete Research* 28(12), 1797–1808 (1998).
+* **[Wine Quality](https://archive.ics.uci.edu/dataset/186/wine+quality)** — P. Cortez, A. Cerdeira, F. Almeida, T. Matos and J. Reis, [Modeling wine preferences by data mining from physicochemical properties](https://doi.org/10.1016/j.dss.2009.05.016), *Decision Support Systems* 47(4), 547–553 (2009).
+* **[Combined Cycle Power Plant](https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant)** — P. Tüfekci, [Prediction of full load electrical power output of a base load operated combined cycle power plant using machine learning methods](https://doi.org/10.1016/j.ijepes.2014.02.027), *International Journal of Electrical Power & Energy Systems* 60, 126–140 (2014). H. Kaya, P. Tüfekci and F. S. Gürgen, *Local and Global Learning Methods for Predicting Power of a Combined Gas & Steam Turbine*, ICETCEE, 13–18 (2012).
+* **[Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset)** — H. Fanaee-T and J. Gama, [Event labeling combining ensemble detectors and background knowledge](https://doi.org/10.1007/s13748-013-0040-3), *Progress in Artificial Intelligence* 2, 113–127 (published online in 2013).
+
+The same sources support Table 6. The [certificate protocol](../certificates/README.md#reproduce-table-6) describes its sample caps, scaling and candidate generation. Keep the data attribution and change history when sharing adapted data.
+
 ## Measurement and replay
 
 Each step draws 256 features from unit-normalized Gaussian directions with biases uniform on [−1, 1]. All methods use the same pool sequence and initial feature matrix, which includes the intercept and raw inputs. The generator uses 98000 plus the split seed. The hidden representation can diverge after methods make different choices.
