@@ -19,5 +19,39 @@ exact minimax q,m,cost 1 3 3
 exact minimax q,m,cost 2 2 4
 exact minimax q,m,cost 3 2 6
 exact minimax q,m,cost 2 3 6
+Label-only strict tests: 240 decisions, 114 strict, 126 verified challenges.
+Exact fixed-witness minimum at a label corner. Joint corners verified: 64
+offset zero winner 0 full float 2 exact refits 2
+offset 2^-55 winner 1 full float 2 exact refits 0
+offset 2^-250 winner 1 full float 2 exact refits 2
+offset 2^-1074 winner 1 full float 2 exact refits 2
+Independent rational sample-space comparisons: 128 pools, 558 candidates.
+Extreme penalties, invalid inputs, zero features, duplicated columns and ties passed.
+Cross-check cases: 21 accept, 18 reject.
+Table 6 replayed. No raw UCI samples were loaded.
 
-PASS. Source checks, checkpoint hash, and all three verification runs matched.
+--- Matched CPU and GPU records ---
+pilot/rebuild reuse: full 38.238 ms, method 44.388 ms, ratio 1.185, faster 0/16, matches 128/128, lower/higher MSE 0/0, by task [2.113, 1.219, 1.153, 1.14]
+pilot/rebuild top8: full 38.238 ms, method 25.336 ms, ratio 0.666, faster 12/16, matches 56/128, lower/higher MSE 5/9, by task [1.11, 0.661, 0.669, 0.658]
+  prefix: 4242 tail evaluations, max live 98, 0 fallbacks, 26897492/105955328 candidate-row products
+cpu near tie: full/reuse (0, 0), exact winner 1
+cpu/rebuild reuse: full 206.058 ms, method 158.115 ms, ratio 0.763, faster 15/16, matches 128/128, lower/higher MSE 0/0, by task [0.828, 0.813, 0.736, 0.758]
+cpu/rebuild top8: full 206.058 ms, method 120.714 ms, ratio 0.560, faster 16/16, matches 56/128, lower/higher MSE 5/9, by task [0.552, 0.524, 0.601, 0.573]
+  prefix: 4242 tail evaluations, max live 98, 0 fallbacks, 26897492/105955328 candidate-row products
+  on the full path: 69/128 in top eight, worst frozen rank 68
+cpu/incremental reuse: full 165.620 ms, method 102.898 ms, ratio 0.656, faster 16/16, matches 128/128, lower/higher MSE 0/0, by task [0.679, 0.7, 0.603, 0.644]
+cpu/incremental top8: full 165.620 ms, method 71.137 ms, ratio 0.401, faster 16/16, matches 56/128, lower/higher MSE 5/9, by task [0.396, 0.369, 0.422, 0.433]
+  prefix: 4242 tail evaluations, max live 98, 0 fallbacks, 26897492/105955328 candidate-row products
+  on the full path: 69/128 in top eight, worst frozen rank 68
+cuda near tie: full/reuse (0, 0), exact winner 1
+cuda/rebuild reuse: full 37.608 ms, method 43.209 ms, ratio 1.156, faster 0/16, matches 128/128, lower/higher MSE 0/0, by task [2.133, 1.184, 1.135, 1.136]
+cuda/rebuild top8: full 37.608 ms, method 24.685 ms, ratio 0.658, faster 12/16, matches 56/128, lower/higher MSE 5/9, by task [1.12, 0.657, 0.659, 0.651]
+  prefix: 4242 tail evaluations, max live 98, 0 fallbacks, 26897492/105955328 candidate-row products
+  on the full path: 69/128 in top eight, worst frozen rank 68
+cuda/incremental reuse: full 23.551 ms, method 34.789 ms, ratio 1.524, faster 0/16, matches 128/128, lower/higher MSE 0/0, by task [2.386, 1.428, 1.476, 1.504]
+cuda/incremental top8: full 23.551 ms, method 17.556 ms, ratio 0.749, faster 12/16, matches 56/128, lower/higher MSE 5/9, by task [1.248, 0.713, 0.742, 0.745]
+  prefix: 4242 tail evaluations, max live 98, 0 fallbacks, 26897492/105955328 candidate-row products
+  on the full path: 69/128 in top eight, worst frozen rank 68
+Table 7 and all archived paths checked.
+
+PASS. Manuscript checks, archived measurements, mathematical tests and certificate replay matched.

@@ -44,13 +44,13 @@
 #block(width:100%,inset:(x:8pt))[
 #set text(size:10.8pt)
 #set par(leading:.55em)
-#emphlabel[Abstract.]When a feature enters a ridge regression, refitting the existing coefficients can change which candidate wins. We bound the gain from a new rectified linear unit (ReLU) when only some activations are observed. The remaining entries are summarized by their inner product with the residual and their squared norm. Allowing arbitrary nonnegative completions can inflate the sharp upper bound by a factor linear in the sample size $N$. Even with the input matrix, a polynomial-time algorithm guaranteeing a one-sided $o(N)$ factor would imply P = NP. The construction uses two penalized existing features, strictly positive residuals, bounded labels, and a feasible candidate on both sides of the gap. A spectral bound matches the order of the gap. We give NP-completeness results for exact comparisons and polynomial-time algorithms under two different rank restrictions. The hardness results concern hidden candidate parameters. For explicit pools we give a rational certificate for the selected index under label and activation errors. A second test decides strict leadership under label changes after refitting.
+#emphlabel[Abstract.]When a feature enters a ridge regression, refitting the existing coefficients can change which candidate wins. We bound the gain from a new rectified linear unit (ReLU) when only some activations are observed. The remaining entries are summarized by their inner product with the residual and their squared norm. Allowing arbitrary nonnegative completions can inflate the sharp upper bound by a factor linear in the sample size $N$. Even with the input matrix, a polynomial-time algorithm guaranteeing a one-sided $o(N)$ factor would imply P = NP. The construction uses two penalized existing features, strictly positive residuals, bounded labels, and a feasible candidate on both sides of the gap. A spectral bound matches the order of the gap. We give NP-completeness results for exact comparisons and polynomial-time algorithms under two different rank restrictions. The hardness results concern hidden candidate parameters. For explicit pools we give a rational certificate for the selected index under label and activation errors. A second test decides strict leadership under label changes after refitting. In paired tests, screening reduced cross-products but took longer than full scoring on a laptop GPU.
 ]
 #v(13pt)
 
 = 1. Why a refit can change the winner
 
-In forward selection, one can often save work by discarding a feature as soon as its best possible gain falls below the current record. The decision depends on what remains unknown about the feature. A small example shows why the usual measure of agreement with the residual can leave the winner undecided.
+In forward selection we can discard a feature if its best possible gain falls below the current record. How much do we need to know to do this safely?
 
 Suppose a ridge model predicts a single constant. With labels $(10\/3,10\/3,8\/3)$ and a unit penalty on the squared constant, the fitted value is $7\/3$ and the residual is $r=(1,1,1\/3)$. A new feature is zero on the first row. On the last two rows its inner product with the residual is one and its squared norm is one. Can this feature beat a competitor that has already been scored?
 
@@ -320,7 +320,7 @@ The inequality holds for each trial coefficient vector before minimization. Disc
 
 With $m$ candidates, $p$ old columns, $s=abs(S)$ rows in the prefix, and $l$ survivors including the initial candidates scored in full, the number of multiply-adds for cross-products falls from $m N p$ to $m s p+l(N-s)p$ in the absence of fallback. Activation, triangular solves, screening, factorization, and data movement still cost time. The inequality above is exact over the reals. A floating-point margin alone cannot certify every close comparison.
 
-== 11.2. Paired measurements
+== 11.2. Paired CPU measurements
 
 We used four UCI regression datasets with four seeds each, 128 initial random hidden units, and $lambda=1$. The initial design also included an intercept and the inputs. Each of eight steps drew a fresh pool of 256 candidates. All methods shared the initial state and pool sequence. We used the first eighth of the rows and scored four candidates with the highest bounds to set the incumbent. After one warm-up, we ran three repetitions in randomized order on a single CPU thread and took median cumulative times at each checkpoint. If more than half the pool survived after the four initial evaluations, we processed the whole pool again.
 
@@ -334,7 +334,7 @@ We used four UCI regression datasets with four seeds each, 128 initial random hi
 )
 The budget for each pair was the time for eight frozen-ranking steps. We replayed the last completed checkpoint within budget. Timing covered the initial ridge fit, activation, selection, and updates. It excluded loading, parameter sampling, construction of the initial features, and validation.
 
-Prefix reuse matched the full-batch choice in all 128 steps. The timed code used double precision and a heuristic margin. The savings came from screening and reuse, without computing $U_X$. At equal time, reuse lost to the top-eight method in nine of sixteen pairs. The four datasets and short trajectories give no basis for a general training-speed or predictive advantage.
+Prefix reuse matched all 128 full-batch choices in double precision with a heuristic margin. It never computed $U_X$. At equal time it lost to the top-eight method in nine of sixteen pairs. The CPU timing advantage over full scoring reversed on a GPU under both factorization policies we tested (Appendix A).
 
 #pagebreak()
 = 12. Certifying a decision after a floating-point fit
@@ -504,11 +504,50 @@ The accompanying source uses Lean 4.33.1 and a pinned mathlib revision. The veri
 #emphlabel[Software boundary.]The Lean parser, external solver, Python implementation, timing measurements and standardization pipeline have no end-to-end verification. A machine check of a decoded certificate concerns the exact rational inputs it contains. The user of a certificate must also verify that it represents the intended data and uncertainty set.
 
 == Data and reproducibility
-#note[Tables 5 and 6 use four datasets from the UCI Machine Learning Repository under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0]. We standardized features and targets using training statistics. The data sources are #link("https://doi.org/10.24432/C5PK67")[Yeh, Concrete Compressive Strength (1998)], #link("https://doi.org/10.24432/C56S3T")[Cortez et al., Wine Quality (2009), white wine only], #link("https://doi.org/10.24432/C5002N")[Tfekci and Kaya, Combined Cycle Power Plant (2014), first sheet], and #link("https://doi.org/10.24432/C5W894")[Fanaee-T, Bike Sharing (2013), hourly observations]. For Bike Sharing we removed the row identifier, date, and both component counts. The archive includes checkpoint records, aggregate audit measurements, scripts and synthetic certificates. Table 6 uses seeds 60–63. Real-data packets can be generated locally from the cited archives.]
+#note[Tables 5–7 use four datasets from the UCI Machine Learning Repository under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0]. We standardized features and targets using training statistics. The data sources are #link("https://doi.org/10.24432/C5PK67")[Yeh, Concrete Compressive Strength (1998)], #link("https://doi.org/10.24432/C56S3T")[Cortez et al., Wine Quality (2009), white wine only], #link("https://doi.org/10.24432/C5002N")[Tfekci and Kaya, Combined Cycle Power Plant (2014), first sheet], and #link("https://doi.org/10.24432/C5W894")[Fanaee-T, Bike Sharing (2013), hourly observations]. For Bike Sharing we removed the row identifier, date, and both component counts. The archive includes timings, chosen indices, audit summaries, scripts and synthetic certificates. Table 6 uses seeds 60–63. Real-data packets can be generated locally from the cited archives.]
 
 == Contributions and disclosure
-#note[An internal research discussion suggested the weights $(3,1,1,1)$ and auxiliary constraints in the positive-residual construction. The present argument combines them with free outputs, perturbation estimates, and a finite certificate for exact comparisons. Generative AI assisted with derivations, literature searches, drafting, computation and Lean proofs. The new certificates apply established duality and fractional programming to a finite refit comparison. We make no priority claim for those general techniques. The manuscript has not undergone external peer review.]
+#note[An internal research discussion suggested the weights $(3,1,1,1)$ and auxiliary constraints in the positive-residual construction. The present argument combines them with free outputs, perturbation estimates, and a finite certificate for exact comparisons. An exploratory GPU port motivated Appendix A. Generative AI assisted with derivations, searches, drafting, experiments and Lean proofs. The new certificates apply established duality and fractional programming to a finite refit comparison. We make no priority claim for those general techniques. The manuscript has not undergone external peer review.]
 
 #note[*Dataset publication credits.* Concrete data © Prof. I-Cheng Yeh. See Yeh, _Cement and Concrete Research_ 28, 1797–1808 (1998), Cortez et al., _Decision Support Systems_ 47, 547–553 (2009), Tüfekci, _International Journal of Electrical Power & Energy Systems_ 60, 126–140 (2014), Kaya, Tüfekci and Gürgen, ICETCEE, 13–18 (2012), and Fanaee-T and Gama, _Event labeling combining ensemble detectors and background knowledge_, #box[doi:10.1007/s13748-013-0040-3].]
 
 #note[*License.* The original text, figures and tables of this paper are licensed under #link("https://creativecommons.org/licenses/by/4.0/")[Creative Commons Attribution 4.0 International]. Credit this title and version, link the ridge-gains project and license, and indicate changes. Third-party material retains its own terms.]
+
+#pagebreak()
+
+= Appendix A. When fewer products take longer
+
+The prefix rule can spare most of the work in one matrix product. Does it save time once the cost of finding and gathering the survivors is included? A first GPU run suggested a reversal of the CPU result in Section 11. That comparison also changed the factorization policy. We therefore tested both policies on both devices using the same PyTorch code.
+
+== A.1. Keeping the selection problem fixed
+
+We reused the 16 pairs in Table 5, including their splits, initial features and eight candidate pools. The full method scores all 256 candidates. Prefix reuse scores four pilots, then completes the surviving columns. Top eight ranks all candidates with the old coefficients frozen and evaluates refitted gains only for its shortlist. All three methods update the model after each choice.
+
+Rebuilding computes a fresh Cholesky factor for the initial fit and for each of eight refits. Prefix reuse also factors the prefix design eight times. Incremental fitting extends the full factor eight times and updates the coefficients. Prefix reuse extends its own factor seven times. The pilot used rebuilding alone. Its timings are shown separately. The four further runs form a matched comparison across devices and policies.
+
+#cap(7)[Median eight-step times in milliseconds. Each ratio is the median of 16 within-pair ratios to full scoring, computed before rounding. Each count gives the pairs in which the method was faster than full scoring.]
+#block[
+#set text(size:9.7pt)
+#set par(leading:.45em,justify:false)
+#table(columns:(auto,auto,1fr,1fr,1fr,.75fr,1fr,1fr,.75fr),
+ stroke:(x,y)=>(bottom:.45pt+rgb("#becfd1")),fill:(x,y)=>if y==0 {tint},
+ inset:(x:3.5pt,y:5pt),align:(left,left,right,right,right,right,right,right,right),
+ [*Device*],[*Factors*],[*Full*],[*Prefix*],[*Ratio*],[*Wins*],[*Top 8*],[*Ratio*],[*Wins*],
+ [GPU pilot],[rebuild],[38.24],[44.39],[1.185],[0],[25.34],[0.666],[12],
+ [CPU],[rebuild],[206.06],[158.12],[0.763],[15],[120.71],[0.560],[16],
+ [CPU],[incremental],[165.62],[102.90],[0.656],[16],[71.14],[0.401],[16],
+ [GPU],[rebuild],[37.61],[43.21],[1.156],[0],[24.68],[0.658],[12],
+ [GPU],[incremental],[23.55],[34.79],[1.524],[0],[17.56],[0.749],[12],
+)
+]
+#note[We used binary64, one CPU thread (Core i9-13900HX) and a GeForce RTX 4060 Laptop GPU. After one warm-up per method we took four timings in shuffled order and used each method's median. Wall time includes the initial fit, activation, selection, copies and refitting, with CUDA synchronization at both ends. Data loading, pool generation, initial features, transfers to the device and held-out evaluation are excluded. Table 5 uses a separate NumPy/SciPy implementation and a different comparator.]
+
+== A.2. What the timing can tell us
+
+Prefix reuse matched all 128 full choices. It processed at most 98 survivors per step, so it never fell back to a dense pass. Summing $m s+l(N-s)$ from Section 11 over all steps gives 26,897,492 candidate–row pairs, or 25.4% of the full total. This count excludes activation, solves, copies and the old design width $p$.
+
+Prefix reuse was slower in every GPU pair under both policies. Rebuilding alone cannot explain the reversal. The GPU implementation synchronizes to collect survivors and gathers rows for smaller matrix products. We timed these operations together with the rest of the algorithm. Their individual effects and the sizes at which the comparison changes remain open.
+
+Top eight matched 56 of 128 indices along its own path. Once choices diverge, the models differ. When we ranked candidates at each full-scoring state, the winner appeared in the frozen top eight only 69 times and ranked as low as 68th. After eight steps the shortcut gave lower test error in five pairs, higher in nine and equal within $10^(-12)$ in two. These are fixed-step results. Table 5 addresses equal time on the CPU. A separate QR replay matched the choices on both paths.
+
+#statement[Agreement alone cannot certify a winner. In a separate test we used 255 copies of $(1,0)$ and put $(1,2^(-55))$ in position two (Section 15). Full and prefix scoring both returned the first index on both devices. The exact winner is the second.]

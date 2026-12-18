@@ -2,15 +2,30 @@
 
 [Research manuscript (PDF)](output/pdf/ridge-gains.pdf) · [Lean proofs](lean/README.md) · [Typst source](ridge-gains.typ) · [Reproduction instructions](REPRODUCING.md) · [Benchmark protocol](benchmark/PROTOCOL.md)
 
-When a ridge model adds a feature and refits all output coefficients, two candidates with the same frozen score can end up on opposite sides of a competitor. Which candidates can we safely discard before a full comparison?
+Suppose you can add one neuron to a model and then adjust all its output weights. A neuron that looks best with the old weights fixed can lose after that adjustment. Can you rule out poor choices early and still pick the same winner as a full search?
 
-## Verified decisions in v1.1.0
+This project separates what can be inferred when a neuron's weights are hidden from what can be computed when they are known. It gives a worst-case bound for the first problem, a screening rule for the second and a way to check a proposed winner with exact arithmetic.
+
+## Does less arithmetic save time?
+
+[18 December 2026 study](benchmark/gpu/README.md) · [Table 7 and raw timings](benchmark/gpu/README.md#recompute-the-table-offline) · [Recompute without a GPU](benchmark/gpu/report.py)
+
+On four UCI datasets, the prefix rule matched full scoring in **128 of 128 steps** while using 25.4% of the candidate–row pairs in one matrix product. It still took longer in **all 16 GPU comparisons** under each update policy. The matched PyTorch experiment used one laptop, identical candidate pools and eight steps per run.
+
+| How the ridge fit was updated | CPU time ratio | GPU time ratio |
+|---|---:|---:|
+| Rebuild at each step | 0.763 | 1.156 |
+| Extend the previous factor | 0.656 | 1.524 |
+
+Each number is the median of 16 paired ratios of prefix time to full time. Values below one favor screening. On this GPU, full scoring was faster. Keeping only the eight best frozen scores was often faster still, but excluded the winner in 59 of 128 comparisons starting from the same model. In a separate near-tie test, full and prefix scoring chose the same **wrong** index. The independent certificate below can check such decisions rigorously.
+
+## Verified decisions
 
 [Run the numerical checker](certificates/README.md) · [Soundness proof](lean/Ridge/BoxCheck.lean) · [Stability example](lean/Ridge/Close.lean) · [v1.0.0](https://github.com/Myles-Li/ridge-gains/tree/v1.0.0)
 
 A tiny difference in scores need not make a decision sensitive to labels. With a penalized constant, labels $(2,1)$ and penalty one, the columns $(1,0)$ and $(1,2^{-55})$ have gains that round to the same binary64 value. The second column wins even if **each label changes by up to $1/4-10^{-16}$**. At the shift $(1/4,-1/4)$ the first column strictly wins. Lean checks both comparisons directly against all refits.
 
-Sections 12–15 of the 18-page manuscript give a rational certificate for a proposed winner, joint label and activation error bounds, and a second test for strict leadership under label changes. For a quick check with Python 3.10 or newer, run
+Sections 12–15 of the 19-page manuscript give a rational certificate for a proposed winner, joint label and activation error bounds, and a second test for strict leadership under label changes. For a quick check with Python 3.10 or newer, run
 
 ```sh
 python -B certificates/example.py
@@ -41,7 +56,7 @@ The script checks the decision by solving every two-coefficient fit. This tiny e
 * **Hidden weights, Sections 2–10.** Given the input rows, a few outputs, a residual inner product and a squared norm, could *any* compatible ReLU beat the incumbent? The manuscript gives a worst-case linear gap for a safe upper estimate and proves NP-completeness for exact threshold tests, with polynomial-time cases under fixed-rank restrictions. The gap uses a fixed penalty on the sum of squared errors. Its scaling changes under a fixed penalty on the mean loss.
 * **Known weights, Section 11.** Which member of a specified pool wins? A prefix bound lets us skip some products with old features. The benchmark still computes all candidate activations. The hardness result for hidden parameters places no lower bound on this procedure.
 
-Across 16 paired runs on four datasets, prefix reuse agreed with full-batch selection in 128 of 128 steps. Its median eight-step time ratio was 0.730 against the faster exact baseline and 1.408 against a shortcut that refits the top eight frozen scores. In equal-time comparisons with that shortcut it won 7 pairs and lost 9 on held-out error. The floating-point benchmark uses a heuristic margin. These data do not establish a general training speedup.
+In the original single-threaded NumPy/SciPy study (Table 5), the median eight-step time ratio for prefix reuse was 0.730 against the faster of full-batch and blocked scoring and 1.408 against a shortcut that refits the top eight frozen scores. In equal-time comparisons with that shortcut it won 7 pairs and lost 9 on held-out error. The floating-point benchmark uses a heuristic margin. These data do not establish a general training speedup.
 
 ## Lean proofs
 
@@ -67,7 +82,7 @@ python -m pip install -r requirements-checks.txt
 python -B -X utf8 verify.py
 ```
 
-The checks replay exact examples, symbolic identities, finite reductions and recorded measurements. The [expected output](verification/run-log.txt) is included. The manuscript is a research draft without external peer review. See [REPRODUCING.md](REPRODUCING.md) for coverage and limits.
+The checks replay exact examples, symbolic identities, finite reductions and the recorded CPU and GPU measurements. No CUDA installation or raw data is needed. The [expected output](verification/run-log.txt) is included. The manuscript is a research draft without external peer review. See [REPRODUCING.md](REPRODUCING.md) for coverage and limits.
 
 Raw datasets are excluded. The [protocol](benchmark/PROTOCOL.md) gives attribution, source links, transformations and archive hashes. The manuscript lists related work, contributions and the use of generative AI.
 

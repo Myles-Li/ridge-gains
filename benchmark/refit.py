@@ -13,8 +13,9 @@ from scipy.linalg import cholesky, solve_triangular
 from threadpoolctl import threadpool_limits
 from time import perf_counter_ns
 from statistics import median
-def read(name):
-    with zipfile.ZipFile(root/'data'/(name+'.zip')) as z:
+def read(name, directory=None):
+    directory = root/'data' if directory is None else Path(directory)
+    with zipfile.ZipFile(directory/(name+'.zip')) as z:
         if name=='wine':
             t=pd.read_csv(z.open('winequality-white.csv'),sep=';')
         if name=='bike':
