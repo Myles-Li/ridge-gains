@@ -1,6 +1,6 @@
 # Benchmark protocol for Table 5
 
-The [matched CPU and GPU comparison](gpu/README.md) in Appendix A uses the primary inputs again. Its new timings and comparison rules are reported separately.
+The [matched CPU and GPU comparison](gpu/README.md) in Appendix A uses the primary inputs again. The [fixed-width study](gpu/SCREENING.md) in Appendix B uses the same timed inputs and adds untimed checks on seeds 70–73. Each experiment specifies its own timing boundaries.
 
 ## Inputs
 
@@ -36,7 +36,7 @@ The UCI pages link the four datasets to [CC BY 4.0](https://creativecommons.org/
 * **[Combined Cycle Power Plant](https://archive.ics.uci.edu/dataset/294/combined+cycle+power+plant)** — P. Tüfekci, [Prediction of full load electrical power output of a base load operated combined cycle power plant using machine learning methods](https://doi.org/10.1016/j.ijepes.2014.02.027), *International Journal of Electrical Power & Energy Systems* 60, 126–140 (2014). H. Kaya, P. Tüfekci and F. S. Gürgen, *Local and Global Learning Methods for Predicting Power of a Combined Gas & Steam Turbine*, ICETCEE, 13–18 (2012).
 * **[Bike Sharing](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset)** — H. Fanaee-T and J. Gama, [Event labeling combining ensemble detectors and background knowledge](https://doi.org/10.1007/s13748-013-0040-3), *Progress in Artificial Intelligence* 2, 113–127 (published online in 2013).
 
-The same sources support Tables 6 and 7. The [certificate protocol](../certificates/README.md#reproduce-table-6) describes its sample caps, scaling and candidate generation. Keep the data attribution and change history when sharing adapted data.
+The same sources support Tables 6–8. The [certificate protocol](../certificates/README.md#reproduce-table-6) describes its sample caps, scaling and candidate generation. Keep the data attribution and change history when sharing adapted data.
 
 ## Measurement and replay
 

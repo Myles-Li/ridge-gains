@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 MODULES = ["Model", "Scale", "Rows", "Bounds", "Rounding", "Sound", "Witness",
            "Refit", "Gap", "Family", "Labels", "Screening", "Upper",
            "Dual", "Robust", "Check", "Exact", "Activation", "BoxCheck", "Examples",
-           "Strict", "Close"]
+           "Strict", "Close", "Shortlist"]
 AUDIT = ["Ridge.normalize", "Ridge.Tail.minimum", "Ridge.linear_gap", "Ridge.threshold",
          "Ridge.indistinguishable", "Ridge.Family.explicit_gap", "Ridge.approximation_test",
          "Ridge.positive_labels", "Ridge.rowTag_inj", "Ridge.Screen.exact_gain",
@@ -40,7 +40,13 @@ AUDIT = ["Ridge.normalize", "Ridge.Tail.minimum", "Ridge.linear_gap", "Ridge.thr
          "Ridge.Cert.refitted_lead",
          "Ridge.Close.complete_squares",
          "Ridge.Close.close_strict",
-         "Ridge.Close.close_flip"]
+         "Ridge.Close.close_flip",
+         "Ridge.Screen.strict_shortlist",
+         "Ridge.Screen.firstBest.unique",
+         "Ridge.Screen.cutoff_iff",
+         "Ridge.Screen.path_cutoff_iff",
+         "Ridge.Screen.one_row_data",
+         "Ridge.Screen.many_decoys"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -78,11 +84,17 @@ def main():
             print("checked", src.as_posix(), flush=True)
         audit = run("-j1", "Audit.lean", env=env)
         print(audit)
-        names = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", audit)
-        if [n for n, _ in names] != AUDIT:
-            raise SystemExit("Unexpected audit declarations or output format.")
-        for name, axioms in names:
-            if set(axioms.split(", ")) - ALLOWED:
+        # Lean reports a constructive proof with no dependencies differently.
+        lines = [line for line in audit.splitlines() if line.strip()]
+        if len(lines) != len(AUDIT):
+            raise SystemExit("Unexpected number of audit declarations.")
+        for name, line in zip(AUDIT, lines):
+            if line == f"'{name}' does not depend on any axioms":
+                continue
+            match = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]+)\]", line)
+            if not match or match.group(1) != name:
+                raise SystemExit("Unexpected audit declaration or output format: " + line)
+            if set(match.group(2).split(", ")) - ALLOWED:
                 raise SystemExit("Unexpected dependencies in " + name)
         for case, verdict, code, expected in [("accepted","ACCEPT",0,21),("rejected","REJECT",1,18)]:
             file = ROOT.parent/"certificates"/"evidence"/(case+".txt")

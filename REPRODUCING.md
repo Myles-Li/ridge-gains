@@ -2,7 +2,7 @@
 
 [Manuscript](output/pdf/ridge-gains.pdf) · [Editable Typst source](ridge-gains.typ) · [Verification log](verification/run-log.txt) · [Archived checkpoints](benchmark/paths.csv) · [Licenses and credits](LICENSING.md)
 
-Research draft of 18 December 2026. The [v1.1.0 snapshot](https://github.com/Myles-Li/ridge-gains/tree/v1.1.0) predates the matched CPU and GPU comparison. The Lean package is unchanged. The [Lean project](lean/README.md) has a separate replay command and a [recorded kernel audit](lean/check.txt). All paths below are relative to this directory.
+Research draft of 20 December 2026. The [v1.1.0 snapshot](https://github.com/Myles-Li/ridge-gains/tree/v1.1.0) predates the matched CPU and GPU comparison. The [18 December snapshot](https://github.com/Myles-Li/ridge-gains/tree/860eeb25a2352b3a024f332ab56c9f3bdfacab82) covers Appendix A. Lean package 1.2.0 adds Appendix B. The [Lean project](lean/README.md) has a separate replay command and a [recorded kernel audit](lean/check.txt). All paths below are relative to this directory.
 
 ## Reproduce the checks
 
@@ -12,7 +12,7 @@ Use Python 3.13 with SymPy 1.14.0 as specified in [requirements-checks.txt](requ
 python -B -X utf8 verify.py
 ```
 
-This offline command checks source markers, the archived CSV hash, and three original scripts against the transcripts in [verification/expected](verification/expected). It also runs the [numerical certificate audit](certificates/audit.py), checks both sets of synthetic packets and recomputes Table 6 counts and times from the archived rows. It reconstructs Table 7 from timing repeats and checks all selections against the Table 5 trajectories. It uses a single CPU process at a time. No raw dataset or PDF tool is needed.
+This offline command checks source markers, the archived CSV hash, and three original scripts against the transcripts in [verification/expected](verification/expected). It also runs the [numerical certificate audit](certificates/audit.py), checks both sets of synthetic packets and recomputes Table 6 counts and times from the archived rows. It reconstructs Table 7 from timing repeats and checks all selections against the Table 5 trajectories. It also checks Table 8, the QR summaries, and the independently recorded tentative decisions. It uses a single CPU process at a time. No raw dataset or PDF tool is needed.
 
 | Script | Coverage |
 |---|---|
@@ -48,6 +48,16 @@ python -B benchmark/gpu/report.py
 ```
 
 This recomputes summaries from the archived records. The matched-device timings are fixed-step observations. Only Table 5 contains an equal-time prediction comparison.
+
+## Appendix B and Table 8
+
+The [fixed-width protocol](benchmark/gpu/SCREENING.md) distinguishes the original six-repeat GPU timing records from the short trace run, the two diagnostic replays and the untimed QR study. The [Lean notes](lean/README.md#explicit-candidate-pools) identify the cutoff theorem, assumptions and counterexample. This check needs only Python 3.10 or newer.
+
+```sh
+python -B benchmark/gpu/screen_report.py
+```
+
+The [optional reruns](benchmark/gpu/SCREENING.md#optional-reruns) include a CPU-only PyTorch test for restarts, ties and a floating-point failure. A fresh GPU timing run needs the prepared UCI data.
 
 ## Numerical certificates
 

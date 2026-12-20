@@ -11,7 +11,7 @@ lake exe cache get
 lake env python3 -B replay.py
 ```
 
-The first command obtains mathlib's compiled dependencies. The second compiles each of the 23 library source files in dependency order using one Lean worker, writes the outputs to a fresh temporary directory and runs [Audit.lean](Audit.lean). The recorded run used the cached dependencies at the locked revisions. Only `propext`, `Classical.choice` and `Quot.sound` are allowed in the 39 reports. The replay also runs the Lean packet reader on the included synthetic certificates. No raw datasets, trained model or numerical solver are needed.
+The first command obtains mathlib's compiled dependencies. The second compiles each of the 24 library source files in dependency order using one Lean worker, writes the outputs to a fresh temporary directory and runs [Audit.lean](Audit.lean). The recorded run used the cached dependencies at the locked revisions. Only `propext`, `Classical.choice` and `Quot.sound` are allowed in the 45 reports. The replay also runs the Lean packet reader on the included synthetic certificates. No raw datasets, trained model or numerical solver are needed.
 
 For normal interactive development, use `lake build` followed by `lake env lean Audit.lean`. For the explicit serial replay with dependencies already on `LEAN_PATH`, run `python3 -B replay.py` directly with the pinned Lean executable on `PATH`.
 
@@ -30,6 +30,15 @@ Theorem 1 compares two questions about a candidate whose generating weights are 
 ## Explicit candidate pools
 
 [Screening](Ridge/Screening.lean) gives the general refit identity under the old normal equations and optimality of the auxiliary ridge fit. The proof of `exact_gain` bounds every refit and exhibits an attaining refit. For any positive penalty and any subset of rows, `no_false_discard` proves that a rejected candidate cannot win under any refit, including by an earlier index in a tie. The prefix and full auxiliary solutions may differ. This theorem assumes exact real arithmetic and the specified optimality conditions.
+
+[Shortlist](Ridge/Shortlist.lean) covers Appendix B. The following six audit entries apply to exact real arithmetic or abstract state transitions.
+
+* `strict_shortlist` and `firstBest.unique` preserve the original lowest index on tied gains. They assume a local winner, valid upper bounds and strict separation from all omitted candidates.
+* `cutoff_iff` gives the necessary and sufficient cardinality for this strict test. It assumes an attained largest omitted bound, a top set whose bounds are at least that large, local and global winners and an adjustment no larger than its argument. Equal bounds at the threshold count. The theorem does not assume a stable ordering among tied bounds.
+* `path_cutoff_iff` lifts a per-state test equivalence and equality of next states on success to any finite path. This induction uses no axioms. A concrete application must supply the same input pools and deterministic update on a common winner.
+* `one_row_data` verifies the optimal old fit and the prefix minimizer for the eight-row construction. `many_decoys` constructs arbitrarily many distinct amplitudes. Each rival has a strictly larger prefix bound and loses to an explicit fit of the target even after optimizing both of its own coefficients. The Lean proof uses grouped scalar inputs. The ReLU realization is given in Section B.2.
+
+The statements do not verify PyTorch ordering, finite precision, scheduling, elapsed time or the Python implementation of fallback. The separate theorem on upper bounds from a partial ridge fit is `prefix_bound`.
 
 ## Numerical decisions and uncertainty
 

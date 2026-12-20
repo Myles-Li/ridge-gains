@@ -39,3 +39,9 @@ import Ridge
 #print axioms Ridge.Close.complete_squares
 #print axioms Ridge.Close.close_strict
 #print axioms Ridge.Close.close_flip
+#print axioms Ridge.Screen.strict_shortlist
+#print axioms Ridge.Screen.firstBest.unique
+#print axioms Ridge.Screen.cutoff_iff
+#print axioms Ridge.Screen.path_cutoff_iff
+#print axioms Ridge.Screen.one_row_data
+#print axioms Ridge.Screen.many_decoys

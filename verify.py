@@ -11,9 +11,9 @@ def check_source():
     src=(ROOT/"ridge-gains.typ").read_text(encoding="utf-8")
     assert not re.search(r'[\u3400-\u9fff]',src)
     assert not re.search(r'\bauthor\s*:',src,flags=re.I)
-    assert src.count("#pagebreak()")==18
-    assert set(re.findall(r"^#refentry\((\d+),",src,re.M))=={str(i) for i in range(1,19)}
-    assert re.findall(r"^#cap\((\d+)\)\[",src,re.M)==list("1234567")
+    assert src.count("#pagebreak()")==20
+    assert set(re.findall(r"^#refentry\((\d+),",src,re.M))=={str(i) for i in range(1,20)}
+    assert re.findall(r"^#cap\((\d+)\)\[",src,re.M)==list("12345678")
     # These figures are derived independently from the archived checkpoint times in audit.py.
     for ratio,wtl in [("0.730","11 / 0 / 5"),("0.932","3 / 10 / 3"),
                       ("1.590","10 / 0 / 6"),("1.408","7 / 0 / 9")]:
@@ -48,6 +48,9 @@ def verify():
     verify_certificates(env,kw)
     print("\n--- Matched CPU and GPU records ---", flush=True)
     subprocess.run([sys.executable,"-B","-X","utf8",str(ROOT/"benchmark"/"gpu"/"report.py")],
+                   cwd=ROOT,env=env,check=True,**kw)
+    print("\n--- Fixed widths and diagnostic controls ---", flush=True)
+    subprocess.run([sys.executable,"-B","-X","utf8",str(ROOT/"benchmark"/"gpu"/"screen_report.py")],
                    cwd=ROOT,env=env,check=True,**kw)
     print("\nPASS. Manuscript checks, archived measurements, mathematical tests and certificate replay matched.")
 

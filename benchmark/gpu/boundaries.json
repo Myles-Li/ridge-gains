@@ -1,0 +1,2263 @@
+{
+ "numpy": "2.3.2",
+ "cases": [
+  {
+   "task": "bike",
+   "seed": 63,
+   "steps": [
+    {
+     "winner": 104,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 44,
+     "nearest": 0.28933388934003546,
+     "min_abs_margin": 0.28933388934003546
+    },
+    {
+     "winner": 39,
+     "rank": 1,
+     "frozen_rank": 11,
+     "needed": 6,
+     "nearest": 3.664613811101077,
+     "min_abs_margin": 3.664613811101077
+    },
+    {
+     "winner": 82,
+     "rank": 1,
+     "frozen_rank": 10,
+     "needed": 44,
+     "nearest": 0.4266863743740732,
+     "min_abs_margin": 0.4266863743740732
+    },
+    {
+     "winner": 52,
+     "rank": 2,
+     "frozen_rank": 39,
+     "needed": 64,
+     "nearest": 0.06699591042512232,
+     "min_abs_margin": 0.06699591042512232
+    },
+    {
+     "winner": 84,
+     "rank": 1,
+     "frozen_rank": 20,
+     "needed": 7,
+     "nearest": 1.6040904636724775,
+     "min_abs_margin": 1.6040904636724775
+    },
+    {
+     "winner": 178,
+     "rank": 1,
+     "frozen_rank": 12,
+     "needed": 24,
+     "nearest": 0.9426395747440637,
+     "min_abs_margin": 0.9426395747440637
+    },
+    {
+     "winner": 254,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 26,
+     "nearest": 0.22614253460587364,
+     "min_abs_margin": 0.22614253460587364
+    },
+    {
+     "winner": 96,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 44,
+     "nearest": 0.0616950948502879,
+     "min_abs_margin": 0.0616950948502879
+    }
+   ],
+   "data_sha256": "92c45c4b2634c23bd936a1e35de9e2afff584c0ef879d4cb9593f6c3d8648166"
+  },
+  {
+   "task": "wine",
+   "seed": 61,
+   "steps": [
+    {
+     "winner": 30,
+     "rank": 1,
+     "frozen_rank": 17,
+     "needed": 95,
+     "nearest": 0.10315366501109935,
+     "min_abs_margin": 0.10315366501109935
+    },
+    {
+     "winner": 46,
+     "rank": 1,
+     "frozen_rank": 14,
+     "needed": 74,
+     "nearest": 0.01740472441569274,
+     "min_abs_margin": 0.01740472441569274
+    },
+    {
+     "winner": 156,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 63,
+     "nearest": 0.15047121147575027,
+     "min_abs_margin": 0.15047121147575027
+    },
+    {
+     "winner": 196,
+     "rank": 1,
+     "frozen_rank": 17,
+     "needed": 70,
+     "nearest": 0.24504046467064633,
+     "min_abs_margin": 0.24504046467064633
+    },
+    {
+     "winner": 12,
+     "rank": 2,
+     "frozen_rank": 8,
+     "needed": 57,
+     "nearest": 0.022047436922560948,
+     "min_abs_margin": 0.022047436922560948
+    },
+    {
+     "winner": 217,
+     "rank": 1,
+     "frozen_rank": 10,
+     "needed": 57,
+     "nearest": 0.13620841776740278,
+     "min_abs_margin": 0.13620841776740278
+    },
+    {
+     "winner": 155,
+     "rank": 1,
+     "frozen_rank": 20,
+     "needed": 68,
+     "nearest": 0.015619661000126683,
+     "min_abs_margin": 0.015619661000126683
+    },
+    {
+     "winner": 24,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 76,
+     "nearest": 0.17571177183519282,
+     "min_abs_margin": 0.17571177183519282
+    }
+   ],
+   "data_sha256": "1f3d9feef42de5ec7e70bcd4c566903cb507cc18c0fcceed25714b4d61ea3f0d"
+  },
+  {
+   "task": "power",
+   "seed": 61,
+   "steps": [
+    {
+     "winner": 103,
+     "rank": 2,
+     "frozen_rank": 27,
+     "needed": 20,
+     "nearest": 0.029278138141416887,
+     "min_abs_margin": 0.029278138141416887
+    },
+    {
+     "winner": 33,
+     "rank": 1,
+     "frozen_rank": 9,
+     "needed": 11,
+     "nearest": 0.01968014559275244,
+     "min_abs_margin": 0.01968014559275244
+    },
+    {
+     "winner": 94,
+     "rank": 1,
+     "frozen_rank": 9,
+     "needed": 9,
+     "nearest": 0.008394171619738433,
+     "min_abs_margin": 0.008394171619738433
+    },
+    {
+     "winner": 183,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 10,
+     "nearest": 0.027347389568987746,
+     "min_abs_margin": 0.027347389568987746
+    },
+    {
+     "winner": 51,
+     "rank": 1,
+     "frozen_rank": 30,
+     "needed": 16,
+     "nearest": 0.0013149121449154144,
+     "min_abs_margin": 0.0013149121449154144
+    },
+    {
+     "winner": 255,
+     "rank": 1,
+     "frozen_rank": 10,
+     "needed": 23,
+     "nearest": 0.0018319458744325834,
+     "min_abs_margin": 0.0018319458744325834
+    },
+    {
+     "winner": 201,
+     "rank": 1,
+     "frozen_rank": 22,
+     "needed": 24,
+     "nearest": 0.0030818416002391658,
+     "min_abs_margin": 0.0030818416002391658
+    },
+    {
+     "winner": 15,
+     "rank": 8,
+     "frozen_rank": 13,
+     "needed": 22,
+     "nearest": 0.036597542660979365,
+     "min_abs_margin": 0.036597542660979365
+    }
+   ],
+   "data_sha256": "1d0d197976cc4b7d50f9d25a936c64878203020e968ea09bfd036a12d8d15fdf"
+  },
+  {
+   "task": "concrete",
+   "seed": 63,
+   "steps": [
+    {
+     "winner": 158,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 7,
+     "nearest": 0.12222839700614507,
+     "min_abs_margin": 0.12222839700614507
+    },
+    {
+     "winner": 15,
+     "rank": 1,
+     "frozen_rank": 8,
+     "needed": 12,
+     "nearest": 0.04963816636436169,
+     "min_abs_margin": 0.04963816636436169
+    },
+    {
+     "winner": 15,
+     "rank": 2,
+     "frozen_rank": 1,
+     "needed": 4,
+     "nearest": 0.12746733913598263,
+     "min_abs_margin": 0.12746733913598263
+    },
+    {
+     "winner": 202,
+     "rank": 1,
+     "frozen_rank": 28,
+     "needed": 17,
+     "nearest": 0.07183679200779158,
+     "min_abs_margin": 0.07183679200779158
+    },
+    {
+     "winner": 100,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 8,
+     "nearest": 0.3187724596497761,
+     "min_abs_margin": 0.3187724596497761
+    },
+    {
+     "winner": 182,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 11,
+     "nearest": 0.0032982344861203217,
+     "min_abs_margin": 0.0032982344861203217
+    },
+    {
+     "winner": 100,
+     "rank": 2,
+     "frozen_rank": 2,
+     "needed": 15,
+     "nearest": 0.1594391301536886,
+     "min_abs_margin": 0.1594391301536886
+    },
+    {
+     "winner": 158,
+     "rank": 2,
+     "frozen_rank": 36,
+     "needed": 18,
+     "nearest": 0.027566399173394096,
+     "min_abs_margin": 0.027566399173394096
+    }
+   ],
+   "data_sha256": "88fb7ba1ad0fdb339234a89185efbd795af94e72f5cd112858dd74911ac79c63"
+  },
+  {
+   "task": "bike",
+   "seed": 60,
+   "steps": [
+    {
+     "winner": 43,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 30,
+     "nearest": 0.1146473334992848,
+     "min_abs_margin": 0.1146473334992848
+    },
+    {
+     "winner": 239,
+     "rank": 1,
+     "frozen_rank": 14,
+     "needed": 31,
+     "nearest": 0.19651248370076857,
+     "min_abs_margin": 0.19651248370076857
+    },
+    {
+     "winner": 120,
+     "rank": 1,
+     "frozen_rank": 15,
+     "needed": 14,
+     "nearest": 0.9485079318994778,
+     "min_abs_margin": 0.9485079318994778
+    },
+    {
+     "winner": 10,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 24,
+     "nearest": 0.5955357942745287,
+     "min_abs_margin": 0.5955357942745287
+    },
+    {
+     "winner": 32,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 70,
+     "nearest": 0.002120286346691813,
+     "min_abs_margin": 0.002120286346691813
+    },
+    {
+     "winner": 107,
+     "rank": 1,
+     "frozen_rank": 20,
+     "needed": 22,
+     "nearest": 0.5562159232434212,
+     "min_abs_margin": 0.5562159232434212
+    },
+    {
+     "winner": 154,
+     "rank": 1,
+     "frozen_rank": 7,
+     "needed": 63,
+     "nearest": 0.07751665747376002,
+     "min_abs_margin": 0.07751665747376002
+    },
+    {
+     "winner": 185,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 52,
+     "nearest": 0.03832239235451773,
+     "min_abs_margin": 0.03832239235451773
+    }
+   ],
+   "data_sha256": "c65567808b9aa6a83b9f002342ac2558726de8d39d204cc996e5b7b33d3aad1c"
+  },
+  {
+   "task": "bike",
+   "seed": 61,
+   "steps": [
+    {
+     "winner": 98,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 22,
+     "nearest": 0.6179454840486045,
+     "min_abs_margin": 0.6179454840486045
+    },
+    {
+     "winner": 251,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 41,
+     "nearest": 0.06348338375123319,
+     "min_abs_margin": 0.06348338375123319
+    },
+    {
+     "winner": 107,
+     "rank": 1,
+     "frozen_rank": 6,
+     "needed": 46,
+     "nearest": 0.11572931622403004,
+     "min_abs_margin": 0.11572931622403004
+    },
+    {
+     "winner": 240,
+     "rank": 2,
+     "frozen_rank": 2,
+     "needed": 67,
+     "nearest": 0.023877094586062242,
+     "min_abs_margin": 0.023877094586062242
+    },
+    {
+     "winner": 102,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 65,
+     "nearest": 0.005735058434812146,
+     "min_abs_margin": 0.005735058434812146
+    },
+    {
+     "winner": 247,
+     "rank": 1,
+     "frozen_rank": 26,
+     "needed": 33,
+     "nearest": 0.16032493164868455,
+     "min_abs_margin": 0.16032493164868455
+    },
+    {
+     "winner": 17,
+     "rank": 2,
+     "frozen_rank": 1,
+     "needed": 27,
+     "nearest": 0.3041109579678398,
+     "min_abs_margin": 0.3041109579678398
+    },
+    {
+     "winner": 78,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 44,
+     "nearest": 0.28184835014008414,
+     "min_abs_margin": 0.28184835014008414
+    }
+   ],
+   "data_sha256": "67e16482f65181cf0f6dc3ea7b2f13a7bf20769b41ea5117ef5598a94d249d3b"
+  },
+  {
+   "task": "concrete",
+   "seed": 61,
+   "steps": [
+    {
+     "winner": 203,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 13,
+     "nearest": 0.007218399979089796,
+     "min_abs_margin": 0.007218399979089796
+    },
+    {
+     "winner": 234,
+     "rank": 2,
+     "frozen_rank": 1,
+     "needed": 11,
+     "nearest": 0.06578112361381594,
+     "min_abs_margin": 0.06578112361381594
+    },
+    {
+     "winner": 187,
+     "rank": 2,
+     "frozen_rank": 8,
+     "needed": 13,
+     "nearest": 0.00707850324432302,
+     "min_abs_margin": 0.00707850324432302
+    },
+    {
+     "winner": 81,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 2,
+     "nearest": 0.9209747452998425,
+     "min_abs_margin": 0.9209747452998425
+    },
+    {
+     "winner": 214,
+     "rank": 1,
+     "frozen_rank": 7,
+     "needed": 13,
+     "nearest": 0.018550584762899724,
+     "min_abs_margin": 0.018550584762899724
+    },
+    {
+     "winner": 24,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 10,
+     "nearest": 0.018401933449614383,
+     "min_abs_margin": 0.018401933449614383
+    },
+    {
+     "winner": 179,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 20,
+     "nearest": 0.006203055046643424,
+     "min_abs_margin": 0.006203055046643424
+    },
+    {
+     "winner": 54,
+     "rank": 2,
+     "frozen_rank": 1,
+     "needed": 15,
+     "nearest": 0.0056312124396271646,
+     "min_abs_margin": 0.0056312124396271646
+    }
+   ],
+   "data_sha256": "6d9d0efb5f502dfdab9a1da92bc5c529bf33912d6ccf97882b345366302eff0c"
+  },
+  {
+   "task": "concrete",
+   "seed": 62,
+   "steps": [
+    {
+     "winner": 248,
+     "rank": 1,
+     "frozen_rank": 4,
+     "needed": 21,
+     "nearest": 0.010379021875893457,
+     "min_abs_margin": 0.010379021875893457
+    },
+    {
+     "winner": 63,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 14,
+     "nearest": 0.049464086168708565,
+     "min_abs_margin": 0.049464086168708565
+    },
+    {
+     "winner": 150,
+     "rank": 2,
+     "frozen_rank": 3,
+     "needed": 10,
+     "nearest": 0.10878684076563783,
+     "min_abs_margin": 0.10878684076563783
+    },
+    {
+     "winner": 133,
+     "rank": 2,
+     "frozen_rank": 2,
+     "needed": 6,
+     "nearest": 0.18220776217173817,
+     "min_abs_margin": 0.18220776217173817
+    },
+    {
+     "winner": 227,
+     "rank": 2,
+     "frozen_rank": 7,
+     "needed": 9,
+     "nearest": 0.26976787766905863,
+     "min_abs_margin": 0.26976787766905863
+    },
+    {
+     "winner": 0,
+     "rank": 2,
+     "frozen_rank": 4,
+     "needed": 10,
+     "nearest": 0.03271390919379735,
+     "min_abs_margin": 0.03271390919379735
+    },
+    {
+     "winner": 147,
+     "rank": 3,
+     "frozen_rank": 2,
+     "needed": 17,
+     "nearest": 0.05516060686261315,
+     "min_abs_margin": 0.05516060686261315
+    },
+    {
+     "winner": 240,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 15,
+     "nearest": 0.008269344953737434,
+     "min_abs_margin": 0.008269344953737434
+    }
+   ],
+   "data_sha256": "ab2eb53e56189e61dcce8891434a9298b9e35873b065937ee49e24cdb661b6df"
+  },
+  {
+   "task": "bike",
+   "seed": 62,
+   "steps": [
+    {
+     "winner": 167,
+     "rank": 2,
+     "frozen_rank": 5,
+     "needed": 23,
+     "nearest": 0.34496199645641923,
+     "min_abs_margin": 0.34496199645641923
+    },
+    {
+     "winner": 104,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 28,
+     "nearest": 0.06885919820965114,
+     "min_abs_margin": 0.06885919820965114
+    },
+    {
+     "winner": 91,
+     "rank": 1,
+     "frozen_rank": 4,
+     "needed": 48,
+     "nearest": 0.02238464047911748,
+     "min_abs_margin": 0.02238464047911748
+    },
+    {
+     "winner": 199,
+     "rank": 1,
+     "frozen_rank": 16,
+     "needed": 60,
+     "nearest": 0.006229100589342451,
+     "min_abs_margin": 0.006229100589342451
+    },
+    {
+     "winner": 135,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 22,
+     "nearest": 0.8247074642213725,
+     "min_abs_margin": 0.8247074642213725
+    },
+    {
+     "winner": 175,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 20,
+     "nearest": 0.4938141960429512,
+     "min_abs_margin": 0.4938141960429512
+    },
+    {
+     "winner": 5,
+     "rank": 1,
+     "frozen_rank": 5,
+     "needed": 18,
+     "nearest": 0.3281298477101231,
+     "min_abs_margin": 0.3281298477101231
+    },
+    {
+     "winner": 139,
+     "rank": 1,
+     "frozen_rank": 19,
+     "needed": 27,
+     "nearest": 0.042695331725830954,
+     "min_abs_margin": 0.042695331725830954
+    }
+   ],
+   "data_sha256": "1aa261fc93f29df560a23da7ec626e8005726a9b7f1006fbb5b673ecafd0f0bc"
+  },
+  {
+   "task": "concrete",
+   "seed": 60,
+   "steps": [
+    {
+     "winner": 75,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 5,
+     "nearest": 0.6834690098676761,
+     "min_abs_margin": 0.6834690098676761
+    },
+    {
+     "winner": 25,
+     "rank": 3,
+     "frozen_rank": 52,
+     "needed": 21,
+     "nearest": 0.024258482862799635,
+     "min_abs_margin": 0.024258482862799635
+    },
+    {
+     "winner": 195,
+     "rank": 1,
+     "frozen_rank": 12,
+     "needed": 26,
+     "nearest": 0.007229413012504349,
+     "min_abs_margin": 0.007229413012504349
+    },
+    {
+     "winner": 73,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 20,
+     "nearest": 0.04482850714815356,
+     "min_abs_margin": 0.04482850714815356
+    },
+    {
+     "winner": 219,
+     "rank": 1,
+     "frozen_rank": 6,
+     "needed": 17,
+     "nearest": 0.005205753784382372,
+     "min_abs_margin": 0.005205753784382372
+    },
+    {
+     "winner": 236,
+     "rank": 5,
+     "frozen_rank": 55,
+     "needed": 21,
+     "nearest": 0.012210238155257125,
+     "min_abs_margin": 0.012210238155257125
+    },
+    {
+     "winner": 153,
+     "rank": 3,
+     "frozen_rank": 1,
+     "needed": 23,
+     "nearest": 0.04349357192342207,
+     "min_abs_margin": 0.04349357192342207
+    },
+    {
+     "winner": 118,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 2,
+     "nearest": 0.0010138760730038499,
+     "min_abs_margin": 0.0010138760730038499
+    }
+   ],
+   "data_sha256": "8ab0e628d27f2d852453768712da80177cf487e668ac2d801b96fbf8c603256c"
+  },
+  {
+   "task": "power",
+   "seed": 63,
+   "steps": [
+    {
+     "winner": 230,
+     "rank": 1,
+     "frozen_rank": 54,
+     "needed": 21,
+     "nearest": 0.02559942194053777,
+     "min_abs_margin": 0.02559942194053777
+    },
+    {
+     "winner": 47,
+     "rank": 1,
+     "frozen_rank": 13,
+     "needed": 7,
+     "nearest": 0.1100966569650006,
+     "min_abs_margin": 0.1100966569650006
+    },
+    {
+     "winner": 43,
+     "rank": 7,
+     "frozen_rank": 21,
+     "needed": 29,
+     "nearest": 0.026205088648823205,
+     "min_abs_margin": 0.026205088648823205
+    },
+    {
+     "winner": 57,
+     "rank": 1,
+     "frozen_rank": 20,
+     "needed": 23,
+     "nearest": 0.017704080430428815,
+     "min_abs_margin": 0.017704080430428815
+    },
+    {
+     "winner": 6,
+     "rank": 1,
+     "frozen_rank": 45,
+     "needed": 11,
+     "nearest": 0.0029674707989770788,
+     "min_abs_margin": 0.0029674707989770788
+    },
+    {
+     "winner": 176,
+     "rank": 1,
+     "frozen_rank": 20,
+     "needed": 12,
+     "nearest": 0.044126987568863574,
+     "min_abs_margin": 0.044126987568863574
+    },
+    {
+     "winner": 253,
+     "rank": 1,
+     "frozen_rank": 19,
+     "needed": 16,
+     "nearest": 0.008797713855890232,
+     "min_abs_margin": 0.008797713855890232
+    },
+    {
+     "winner": 179,
+     "rank": 1,
+     "frozen_rank": 33,
+     "needed": 24,
+     "nearest": 0.0005872169357086232,
+     "min_abs_margin": 0.0005872169357086232
+    }
+   ],
+   "data_sha256": "b5c0635b3dd1dbddadbda5903523c1847cd2d562d7d228b6d49c9915acadad66"
+  },
+  {
+   "task": "wine",
+   "seed": 60,
+   "steps": [
+    {
+     "winner": 136,
+     "rank": 1,
+     "frozen_rank": 4,
+     "needed": 46,
+     "nearest": 0.22174815697940176,
+     "min_abs_margin": 0.22174815697940176
+    },
+    {
+     "winner": 130,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 73,
+     "nearest": 0.23712963418529398,
+     "min_abs_margin": 0.23712963418529398
+    },
+    {
+     "winner": 57,
+     "rank": 1,
+     "frozen_rank": 41,
+     "needed": 77,
+     "nearest": 0.06721499648176987,
+     "min_abs_margin": 0.06721499648176987
+    },
+    {
+     "winner": 61,
+     "rank": 1,
+     "frozen_rank": 20,
+     "needed": 39,
+     "nearest": 0.18382810596872368,
+     "min_abs_margin": 0.18382810596872368
+    },
+    {
+     "winner": 182,
+     "rank": 1,
+     "frozen_rank": 21,
+     "needed": 53,
+     "nearest": 0.03397460315090761,
+     "min_abs_margin": 0.03397460315090761
+    },
+    {
+     "winner": 106,
+     "rank": 1,
+     "frozen_rank": 20,
+     "needed": 45,
+     "nearest": 0.09613391526642623,
+     "min_abs_margin": 0.09613391526642623
+    },
+    {
+     "winner": 1,
+     "rank": 1,
+     "frozen_rank": 17,
+     "needed": 77,
+     "nearest": 0.03218819035472276,
+     "min_abs_margin": 0.03218819035472276
+    },
+    {
+     "winner": 85,
+     "rank": 2,
+     "frozen_rank": 68,
+     "needed": 77,
+     "nearest": 0.016929048932714963,
+     "min_abs_margin": 0.016929048932714963
+    }
+   ],
+   "data_sha256": "9ad75123f28d7b1aa91e1f594a7101a18c6a38504086fd06293af16e2cd222e5"
+  },
+  {
+   "task": "power",
+   "seed": 62,
+   "steps": [
+    {
+     "winner": 232,
+     "rank": 4,
+     "frozen_rank": 9,
+     "needed": 27,
+     "nearest": 0.008593031958667563,
+     "min_abs_margin": 0.008593031958667563
+    },
+    {
+     "winner": 109,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 5,
+     "nearest": 0.026546610046544572,
+     "min_abs_margin": 0.026546610046544572
+    },
+    {
+     "winner": 46,
+     "rank": 3,
+     "frozen_rank": 7,
+     "needed": 23,
+     "nearest": 0.00416180819073686,
+     "min_abs_margin": 0.00416180819073686
+    },
+    {
+     "winner": 22,
+     "rank": 1,
+     "frozen_rank": 17,
+     "needed": 31,
+     "nearest": 0.017040517114758735,
+     "min_abs_margin": 0.017040517114758735
+    },
+    {
+     "winner": 127,
+     "rank": 1,
+     "frozen_rank": 8,
+     "needed": 25,
+     "nearest": 0.00041667574082271397,
+     "min_abs_margin": 0.00041667574082271397
+    },
+    {
+     "winner": 171,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 15,
+     "nearest": 0.02805164100524804,
+     "min_abs_margin": 0.02805164100524804
+    },
+    {
+     "winner": 200,
+     "rank": 1,
+     "frozen_rank": 24,
+     "needed": 20,
+     "nearest": 0.004396836889791311,
+     "min_abs_margin": 0.004396836889791311
+    },
+    {
+     "winner": 99,
+     "rank": 1,
+     "frozen_rank": 17,
+     "needed": 22,
+     "nearest": 0.0032555517348000773,
+     "min_abs_margin": 0.0032555517348000773
+    }
+   ],
+   "data_sha256": "76a8db3c7f44bcf48377decd8f7145c2418be77c102c6064d37617ff1f2ed6df"
+  },
+  {
+   "task": "wine",
+   "seed": 62,
+   "steps": [
+    {
+     "winner": 53,
+     "rank": 1,
+     "frozen_rank": 15,
+     "needed": 68,
+     "nearest": 0.025472879556033945,
+     "min_abs_margin": 0.025472879556033945
+    },
+    {
+     "winner": 11,
+     "rank": 1,
+     "frozen_rank": 25,
+     "needed": 59,
+     "nearest": 0.04889079966773657,
+     "min_abs_margin": 0.04889079966773657
+    },
+    {
+     "winner": 89,
+     "rank": 1,
+     "frozen_rank": 30,
+     "needed": 47,
+     "nearest": 0.2643547267195636,
+     "min_abs_margin": 0.2643547267195636
+    },
+    {
+     "winner": 228,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 63,
+     "nearest": 0.057667041240936356,
+     "min_abs_margin": 0.057667041240936356
+    },
+    {
+     "winner": 122,
+     "rank": 1,
+     "frozen_rank": 7,
+     "needed": 59,
+     "nearest": 0.364421486985286,
+     "min_abs_margin": 0.364421486985286
+    },
+    {
+     "winner": 160,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 42,
+     "nearest": 0.005779428279328869,
+     "min_abs_margin": 0.005779428279328869
+    },
+    {
+     "winner": 35,
+     "rank": 2,
+     "frozen_rank": 16,
+     "needed": 98,
+     "nearest": 0.0034358518629442614,
+     "min_abs_margin": 0.0034358518629442614
+    },
+    {
+     "winner": 253,
+     "rank": 1,
+     "frozen_rank": 27,
+     "needed": 78,
+     "nearest": 0.007831586941636104,
+     "min_abs_margin": 0.007831586941636104
+    }
+   ],
+   "data_sha256": "8794b88cf27c7e11d8830b6a68f06d08c9db3895039e8b4991cd50849934f00f"
+  },
+  {
+   "task": "wine",
+   "seed": 63,
+   "steps": [
+    {
+     "winner": 9,
+     "rank": 1,
+     "frozen_rank": 5,
+     "needed": 76,
+     "nearest": 0.02951688917339368,
+     "min_abs_margin": 0.02951688917339368
+    },
+    {
+     "winner": 247,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 49,
+     "nearest": 0.38062094043215033,
+     "min_abs_margin": 0.38062094043215033
+    },
+    {
+     "winner": 141,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 20,
+     "nearest": 1.4260002148151258,
+     "min_abs_margin": 1.4260002148151258
+    },
+    {
+     "winner": 168,
+     "rank": 1,
+     "frozen_rank": 21,
+     "needed": 62,
+     "nearest": 0.2751851649104502,
+     "min_abs_margin": 0.2751851649104502
+    },
+    {
+     "winner": 230,
+     "rank": 1,
+     "frozen_rank": 31,
+     "needed": 55,
+     "nearest": 0.10056997547597213,
+     "min_abs_margin": 0.10056997547597213
+    },
+    {
+     "winner": 249,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 61,
+     "nearest": 0.08377486721936123,
+     "min_abs_margin": 0.08377486721936123
+    },
+    {
+     "winner": 78,
+     "rank": 1,
+     "frozen_rank": 45,
+     "needed": 59,
+     "nearest": 0.29374564667482694,
+     "min_abs_margin": 0.29374564667482694
+    },
+    {
+     "winner": 186,
+     "rank": 1,
+     "frozen_rank": 11,
+     "needed": 58,
+     "nearest": 0.22034122302078174,
+     "min_abs_margin": 0.22034122302078174
+    }
+   ],
+   "data_sha256": "b53256bca630296daecce276878b5ffa828789b397dedf19498e9de6fdd114e3"
+  },
+  {
+   "task": "power",
+   "seed": 60,
+   "steps": [
+    {
+     "winner": 81,
+     "rank": 5,
+     "frozen_rank": 31,
+     "needed": 24,
+     "nearest": 0.0017711004377467532,
+     "min_abs_margin": 0.0017711004377467532
+    },
+    {
+     "winner": 98,
+     "rank": 4,
+     "frozen_rank": 11,
+     "needed": 20,
+     "nearest": 0.0002737502209342324,
+     "min_abs_margin": 0.0002737502209342324
+    },
+    {
+     "winner": 197,
+     "rank": 1,
+     "frozen_rank": 6,
+     "needed": 27,
+     "nearest": 0.002467116689686688,
+     "min_abs_margin": 0.002467116689686688
+    },
+    {
+     "winner": 230,
+     "rank": 2,
+     "frozen_rank": 48,
+     "needed": 20,
+     "nearest": 0.01899571778908682,
+     "min_abs_margin": 0.01899571778908682
+    },
+    {
+     "winner": 81,
+     "rank": 7,
+     "frozen_rank": 5,
+     "needed": 30,
+     "nearest": 0.007192953048576256,
+     "min_abs_margin": 0.007192953048576256
+    },
+    {
+     "winner": 23,
+     "rank": 1,
+     "frozen_rank": 13,
+     "needed": 9,
+     "nearest": 0.046970864465246676,
+     "min_abs_margin": 0.046970864465246676
+    },
+    {
+     "winner": 185,
+     "rank": 3,
+     "frozen_rank": 8,
+     "needed": 36,
+     "nearest": 0.004751191665613552,
+     "min_abs_margin": 0.004751191665613552
+    },
+    {
+     "winner": 8,
+     "rank": 2,
+     "frozen_rank": 6,
+     "needed": 29,
+     "nearest": 0.0039696375069830925,
+     "min_abs_margin": 0.0039696375069830925
+    }
+   ],
+   "data_sha256": "3354284408d54cc26bd7cff415ec895546ead53db8a92426567ee3ea1670b34c"
+  }
+ ],
+ "extra": [
+  {
+   "task": "concrete",
+   "seed": 70,
+   "steps": [
+    {
+     "winner": 140,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 2,
+     "nearest": 0.38540306905027677,
+     "min_abs_margin": 0.38540306905027677
+    },
+    {
+     "winner": 182,
+     "rank": 1,
+     "frozen_rank": 20,
+     "needed": 24,
+     "nearest": 0.034396440825667174,
+     "min_abs_margin": 0.034396440825667174
+    },
+    {
+     "winner": 99,
+     "rank": 1,
+     "frozen_rank": 9,
+     "needed": 6,
+     "nearest": 0.05204673340200072,
+     "min_abs_margin": 0.05204673340200072
+    },
+    {
+     "winner": 19,
+     "rank": 1,
+     "frozen_rank": 10,
+     "needed": 11,
+     "nearest": 0.0068329975377547925,
+     "min_abs_margin": 0.0068329975377547925
+    },
+    {
+     "winner": 104,
+     "rank": 1,
+     "frozen_rank": 19,
+     "needed": 21,
+     "nearest": 0.009156235456002415,
+     "min_abs_margin": 0.009156235456002415
+    },
+    {
+     "winner": 144,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 23,
+     "nearest": 0.007873873375351836,
+     "min_abs_margin": 0.007873873375351836
+    },
+    {
+     "winner": 238,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 25,
+     "nearest": 0.013953716226770663,
+     "min_abs_margin": 0.013953716226770663
+    },
+    {
+     "winner": 149,
+     "rank": 2,
+     "frozen_rank": 1,
+     "needed": 20,
+     "nearest": 0.002442041015507934,
+     "min_abs_margin": 0.002442041015507934
+    }
+   ]
+  },
+  {
+   "task": "concrete",
+   "seed": 71,
+   "steps": [
+    {
+     "winner": 15,
+     "rank": 1,
+     "frozen_rank": 16,
+     "needed": 21,
+     "nearest": 0.16725473609282782,
+     "min_abs_margin": 0.16725473609282782
+    },
+    {
+     "winner": 248,
+     "rank": 1,
+     "frozen_rank": 4,
+     "needed": 4,
+     "nearest": 0.07529401353952103,
+     "min_abs_margin": 0.07529401353952103
+    },
+    {
+     "winner": 133,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 2,
+     "nearest": 2.850012018109873,
+     "min_abs_margin": 2.850012018109873
+    },
+    {
+     "winner": 192,
+     "rank": 1,
+     "frozen_rank": 8,
+     "needed": 13,
+     "nearest": 0.0066347302794587115,
+     "min_abs_margin": 0.0066347302794587115
+    },
+    {
+     "winner": 226,
+     "rank": 1,
+     "frozen_rank": 42,
+     "needed": 35,
+     "nearest": 0.023132110447746435,
+     "min_abs_margin": 0.023132110447746435
+    },
+    {
+     "winner": 153,
+     "rank": 1,
+     "frozen_rank": 12,
+     "needed": 16,
+     "nearest": 0.0007968520577013027,
+     "min_abs_margin": 0.0007968520577013027
+    },
+    {
+     "winner": 60,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 20,
+     "nearest": 0.009504815502190622,
+     "min_abs_margin": 0.009504815502190622
+    },
+    {
+     "winner": 237,
+     "rank": 1,
+     "frozen_rank": 8,
+     "needed": 18,
+     "nearest": 0.003427654781022138,
+     "min_abs_margin": 0.003427654781022138
+    }
+   ]
+  },
+  {
+   "task": "concrete",
+   "seed": 72,
+   "steps": [
+    {
+     "winner": 29,
+     "rank": 2,
+     "frozen_rank": 2,
+     "needed": 25,
+     "nearest": 0.007026073585591153,
+     "min_abs_margin": 0.007026073585591153
+    },
+    {
+     "winner": 20,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 8,
+     "nearest": 0.016677096959498705,
+     "min_abs_margin": 0.016677096959498705
+    },
+    {
+     "winner": 159,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 19,
+     "nearest": 0.022099734081211686,
+     "min_abs_margin": 0.022099734081211686
+    },
+    {
+     "winner": 22,
+     "rank": 1,
+     "frozen_rank": 54,
+     "needed": 24,
+     "nearest": 0.002221477624081203,
+     "min_abs_margin": 0.002221477624081203
+    },
+    {
+     "winner": 193,
+     "rank": 1,
+     "frozen_rank": 42,
+     "needed": 38,
+     "nearest": 0.015242874386340421,
+     "min_abs_margin": 0.015242874386340421
+    },
+    {
+     "winner": 202,
+     "rank": 3,
+     "frozen_rank": 6,
+     "needed": 18,
+     "nearest": 0.05047404441425929,
+     "min_abs_margin": 0.05047404441425929
+    },
+    {
+     "winner": 31,
+     "rank": 1,
+     "frozen_rank": 4,
+     "needed": 13,
+     "nearest": 0.06665534119032168,
+     "min_abs_margin": 0.06665534119032168
+    },
+    {
+     "winner": 18,
+     "rank": 1,
+     "frozen_rank": 5,
+     "needed": 11,
+     "nearest": 0.01409816250891227,
+     "min_abs_margin": 0.01409816250891227
+    }
+   ]
+  },
+  {
+   "task": "concrete",
+   "seed": 73,
+   "steps": [
+    {
+     "winner": 158,
+     "rank": 1,
+     "frozen_rank": 13,
+     "needed": 17,
+     "nearest": 0.04288522774422665,
+     "min_abs_margin": 0.04288522774422665
+    },
+    {
+     "winner": 214,
+     "rank": 1,
+     "frozen_rank": 12,
+     "needed": 5,
+     "nearest": 0.22532258282122886,
+     "min_abs_margin": 0.22532258282122886
+    },
+    {
+     "winner": 170,
+     "rank": 2,
+     "frozen_rank": 46,
+     "needed": 19,
+     "nearest": 0.01120860610377905,
+     "min_abs_margin": 0.01120860610377905
+    },
+    {
+     "winner": 152,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 18,
+     "nearest": 0.002904153878132032,
+     "min_abs_margin": 0.002904153878132032
+    },
+    {
+     "winner": 98,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 5,
+     "nearest": 0.3210330187631274,
+     "min_abs_margin": 0.3210330187631274
+    },
+    {
+     "winner": 213,
+     "rank": 3,
+     "frozen_rank": 28,
+     "needed": 17,
+     "nearest": 0.02212312465745425,
+     "min_abs_margin": 0.02212312465745425
+    },
+    {
+     "winner": 112,
+     "rank": 1,
+     "frozen_rank": 23,
+     "needed": 27,
+     "nearest": 0.019991396626901192,
+     "min_abs_margin": 0.019991396626901192
+    },
+    {
+     "winner": 25,
+     "rank": 1,
+     "frozen_rank": 5,
+     "needed": 21,
+     "nearest": 0.001714975896488724,
+     "min_abs_margin": 0.001714975896488724
+    }
+   ]
+  },
+  {
+   "task": "wine",
+   "seed": 70,
+   "steps": [
+    {
+     "winner": 69,
+     "rank": 1,
+     "frozen_rank": 10,
+     "needed": 58,
+     "nearest": 0.007377952201341742,
+     "min_abs_margin": 0.007377952201341742
+    },
+    {
+     "winner": 20,
+     "rank": 2,
+     "frozen_rank": 21,
+     "needed": 78,
+     "nearest": 0.10532130166145137,
+     "min_abs_margin": 0.10532130166145137
+    },
+    {
+     "winner": 108,
+     "rank": 1,
+     "frozen_rank": 21,
+     "needed": 45,
+     "nearest": 0.6308439552566334,
+     "min_abs_margin": 0.6308439552566334
+    },
+    {
+     "winner": 190,
+     "rank": 1,
+     "frozen_rank": 28,
+     "needed": 74,
+     "nearest": 0.08692666723789877,
+     "min_abs_margin": 0.08692666723789877
+    },
+    {
+     "winner": 251,
+     "rank": 1,
+     "frozen_rank": 7,
+     "needed": 69,
+     "nearest": 0.03195406304095094,
+     "min_abs_margin": 0.03195406304095094
+    },
+    {
+     "winner": 11,
+     "rank": 1,
+     "frozen_rank": 19,
+     "needed": 68,
+     "nearest": 0.0009644216218607227,
+     "min_abs_margin": 0.0009644216218607227
+    },
+    {
+     "winner": 234,
+     "rank": 1,
+     "frozen_rank": 21,
+     "needed": 46,
+     "nearest": 0.04054995781922699,
+     "min_abs_margin": 0.04054995781922699
+    },
+    {
+     "winner": 89,
+     "rank": 1,
+     "frozen_rank": 7,
+     "needed": 72,
+     "nearest": 0.03994425500233589,
+     "min_abs_margin": 0.03994425500233589
+    }
+   ]
+  },
+  {
+   "task": "wine",
+   "seed": 71,
+   "steps": [
+    {
+     "winner": 224,
+     "rank": 1,
+     "frozen_rank": 9,
+     "needed": 66,
+     "nearest": 0.15021943501557722,
+     "min_abs_margin": 0.15021943501557722
+    },
+    {
+     "winner": 9,
+     "rank": 2,
+     "frozen_rank": 3,
+     "needed": 70,
+     "nearest": 0.052850952797829365,
+     "min_abs_margin": 0.052850952797829365
+    },
+    {
+     "winner": 73,
+     "rank": 1,
+     "frozen_rank": 4,
+     "needed": 79,
+     "nearest": 0.02570913780976447,
+     "min_abs_margin": 0.02570913780976447
+    },
+    {
+     "winner": 176,
+     "rank": 1,
+     "frozen_rank": 29,
+     "needed": 88,
+     "nearest": 0.005141239750669158,
+     "min_abs_margin": 0.005141239750669158
+    },
+    {
+     "winner": 49,
+     "rank": 2,
+     "frozen_rank": 43,
+     "needed": 91,
+     "nearest": 0.044764318162753725,
+     "min_abs_margin": 0.044764318162753725
+    },
+    {
+     "winner": 220,
+     "rank": 2,
+     "frozen_rank": 23,
+     "needed": 80,
+     "nearest": 0.0430191660743553,
+     "min_abs_margin": 0.0430191660743553
+    },
+    {
+     "winner": 215,
+     "rank": 3,
+     "frozen_rank": 35,
+     "needed": 92,
+     "nearest": 0.0354223983692723,
+     "min_abs_margin": 0.0354223983692723
+    },
+    {
+     "winner": 30,
+     "rank": 1,
+     "frozen_rank": 24,
+     "needed": 86,
+     "nearest": 0.024276191792429458,
+     "min_abs_margin": 0.024276191792429458
+    }
+   ]
+  },
+  {
+   "task": "wine",
+   "seed": 72,
+   "steps": [
+    {
+     "winner": 26,
+     "rank": 1,
+     "frozen_rank": 60,
+     "needed": 57,
+     "nearest": 0.06603717766001438,
+     "min_abs_margin": 0.06603717766001438
+    },
+    {
+     "winner": 114,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 25,
+     "nearest": 0.10053666591357313,
+     "min_abs_margin": 0.10053666591357313
+    },
+    {
+     "winner": 114,
+     "rank": 2,
+     "frozen_rank": 5,
+     "needed": 72,
+     "nearest": 0.07485915893604833,
+     "min_abs_margin": 0.07485915893604833
+    },
+    {
+     "winner": 145,
+     "rank": 1,
+     "frozen_rank": 19,
+     "needed": 64,
+     "nearest": 0.02816929984224359,
+     "min_abs_margin": 0.02816929984224359
+    },
+    {
+     "winner": 185,
+     "rank": 1,
+     "frozen_rank": 12,
+     "needed": 84,
+     "nearest": 0.0978445163628976,
+     "min_abs_margin": 0.0978445163628976
+    },
+    {
+     "winner": 155,
+     "rank": 1,
+     "frozen_rank": 11,
+     "needed": 46,
+     "nearest": 0.058423378572618034,
+     "min_abs_margin": 0.058423378572618034
+    },
+    {
+     "winner": 69,
+     "rank": 4,
+     "frozen_rank": 32,
+     "needed": 85,
+     "nearest": 0.05249923349669938,
+     "min_abs_margin": 0.05249923349669938
+    },
+    {
+     "winner": 14,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 89,
+     "nearest": 0.0007461677868869643,
+     "min_abs_margin": 0.0007461677868869643
+    }
+   ]
+  },
+  {
+   "task": "wine",
+   "seed": 73,
+   "steps": [
+    {
+     "winner": 194,
+     "rank": 4,
+     "frozen_rank": 48,
+     "needed": 79,
+     "nearest": 0.1602793339562112,
+     "min_abs_margin": 0.1602793339562112
+    },
+    {
+     "winner": 77,
+     "rank": 1,
+     "frozen_rank": 13,
+     "needed": 86,
+     "nearest": 0.03781246725556464,
+     "min_abs_margin": 0.03781246725556464
+    },
+    {
+     "winner": 102,
+     "rank": 1,
+     "frozen_rank": 4,
+     "needed": 67,
+     "nearest": 0.020879394977402654,
+     "min_abs_margin": 0.020879394977402654
+    },
+    {
+     "winner": 202,
+     "rank": 1,
+     "frozen_rank": 9,
+     "needed": 86,
+     "nearest": 0.01482342046762497,
+     "min_abs_margin": 0.01482342046762497
+    },
+    {
+     "winner": 37,
+     "rank": 1,
+     "frozen_rank": 25,
+     "needed": 51,
+     "nearest": 0.2782962319287883,
+     "min_abs_margin": 0.2782962319287883
+    },
+    {
+     "winner": 244,
+     "rank": 2,
+     "frozen_rank": 2,
+     "needed": 68,
+     "nearest": 0.14111178470195718,
+     "min_abs_margin": 0.14111178470195718
+    },
+    {
+     "winner": 111,
+     "rank": 1,
+     "frozen_rank": 46,
+     "needed": 71,
+     "nearest": 0.0037255969457437033,
+     "min_abs_margin": 0.0037255969457437033
+    },
+    {
+     "winner": 154,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 58,
+     "nearest": 0.06288264330599169,
+     "min_abs_margin": 0.06288264330599169
+    }
+   ]
+  },
+  {
+   "task": "power",
+   "seed": 70,
+   "steps": [
+    {
+     "winner": 204,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 14,
+     "nearest": 0.006210610759905144,
+     "min_abs_margin": 0.006210610759905144
+    },
+    {
+     "winner": 23,
+     "rank": 3,
+     "frozen_rank": 8,
+     "needed": 12,
+     "nearest": 0.052717329788420364,
+     "min_abs_margin": 0.052717329788420364
+    },
+    {
+     "winner": 41,
+     "rank": 2,
+     "frozen_rank": 62,
+     "needed": 22,
+     "nearest": 0.006425893761366819,
+     "min_abs_margin": 0.006425893761366819
+    },
+    {
+     "winner": 174,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 17,
+     "nearest": 0.010667657240904238,
+     "min_abs_margin": 0.010667657240904238
+    },
+    {
+     "winner": 72,
+     "rank": 2,
+     "frozen_rank": 49,
+     "needed": 17,
+     "nearest": 0.007060527545806217,
+     "min_abs_margin": 0.007060527545806217
+    },
+    {
+     "winner": 177,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 24,
+     "nearest": 0.004846479610638221,
+     "min_abs_margin": 0.004846479610638221
+    },
+    {
+     "winner": 24,
+     "rank": 2,
+     "frozen_rank": 37,
+     "needed": 10,
+     "nearest": 0.017974624663110506,
+     "min_abs_margin": 0.017974624663110506
+    },
+    {
+     "winner": 188,
+     "rank": 1,
+     "frozen_rank": 37,
+     "needed": 11,
+     "nearest": 0.008657143561046299,
+     "min_abs_margin": 0.008657143561046299
+    }
+   ]
+  },
+  {
+   "task": "power",
+   "seed": 71,
+   "steps": [
+    {
+     "winner": 170,
+     "rank": 2,
+     "frozen_rank": 45,
+     "needed": 32,
+     "nearest": 0.008191252543461314,
+     "min_abs_margin": 0.008191252543461314
+    },
+    {
+     "winner": 230,
+     "rank": 1,
+     "frozen_rank": 38,
+     "needed": 14,
+     "nearest": 0.008292312440264515,
+     "min_abs_margin": 0.008292312440264515
+    },
+    {
+     "winner": 178,
+     "rank": 1,
+     "frozen_rank": 17,
+     "needed": 23,
+     "nearest": 0.0076629980905682515,
+     "min_abs_margin": 0.0076629980905682515
+    },
+    {
+     "winner": 43,
+     "rank": 1,
+     "frozen_rank": 28,
+     "needed": 18,
+     "nearest": 0.004460378212543414,
+     "min_abs_margin": 0.004460378212543414
+    },
+    {
+     "winner": 7,
+     "rank": 1,
+     "frozen_rank": 6,
+     "needed": 3,
+     "nearest": 0.003119160605827842,
+     "min_abs_margin": 0.003119160605827842
+    },
+    {
+     "winner": 153,
+     "rank": 1,
+     "frozen_rank": 21,
+     "needed": 29,
+     "nearest": 0.0032100742055706233,
+     "min_abs_margin": 0.0032100742055706233
+    },
+    {
+     "winner": 123,
+     "rank": 1,
+     "frozen_rank": 30,
+     "needed": 11,
+     "nearest": 0.002630423049613473,
+     "min_abs_margin": 0.002630423049613473
+    },
+    {
+     "winner": 59,
+     "rank": 1,
+     "frozen_rank": 34,
+     "needed": 13,
+     "nearest": 0.0014121400930553474,
+     "min_abs_margin": 0.0014121400930553474
+    }
+   ]
+  },
+  {
+   "task": "power",
+   "seed": 72,
+   "steps": [
+    {
+     "winner": 198,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 13,
+     "nearest": 0.039859058048802076,
+     "min_abs_margin": 0.039859058048802076
+    },
+    {
+     "winner": 226,
+     "rank": 1,
+     "frozen_rank": 6,
+     "needed": 17,
+     "nearest": 0.02339994951136437,
+     "min_abs_margin": 0.02339994951136437
+    },
+    {
+     "winner": 237,
+     "rank": 1,
+     "frozen_rank": 4,
+     "needed": 21,
+     "nearest": 0.020952532400773105,
+     "min_abs_margin": 0.020952532400773105
+    },
+    {
+     "winner": 179,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 17,
+     "nearest": 0.00399223375579183,
+     "min_abs_margin": 0.00399223375579183
+    },
+    {
+     "winner": 94,
+     "rank": 2,
+     "frozen_rank": 6,
+     "needed": 17,
+     "nearest": 0.04029965119982426,
+     "min_abs_margin": 0.04029965119982426
+    },
+    {
+     "winner": 185,
+     "rank": 1,
+     "frozen_rank": 5,
+     "needed": 15,
+     "nearest": 0.019667576242579976,
+     "min_abs_margin": 0.019667576242579976
+    },
+    {
+     "winner": 228,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 13,
+     "nearest": 0.022037030702859783,
+     "min_abs_margin": 0.022037030702859783
+    },
+    {
+     "winner": 18,
+     "rank": 1,
+     "frozen_rank": 13,
+     "needed": 25,
+     "nearest": 0.0015080668802363029,
+     "min_abs_margin": 0.0015080668802363029
+    }
+   ]
+  },
+  {
+   "task": "power",
+   "seed": 73,
+   "steps": [
+    {
+     "winner": 156,
+     "rank": 1,
+     "frozen_rank": 6,
+     "needed": 11,
+     "nearest": 0.013221620722644323,
+     "min_abs_margin": 0.013221620722644323
+    },
+    {
+     "winner": 25,
+     "rank": 1,
+     "frozen_rank": 4,
+     "needed": 23,
+     "nearest": 0.009742803825040669,
+     "min_abs_margin": 0.009742803825040669
+    },
+    {
+     "winner": 228,
+     "rank": 1,
+     "frozen_rank": 29,
+     "needed": 11,
+     "nearest": 0.010639511842151173,
+     "min_abs_margin": 0.010639511842151173
+    },
+    {
+     "winner": 209,
+     "rank": 4,
+     "frozen_rank": 2,
+     "needed": 28,
+     "nearest": 0.00953634394919356,
+     "min_abs_margin": 0.00953634394919356
+    },
+    {
+     "winner": 224,
+     "rank": 3,
+     "frozen_rank": 53,
+     "needed": 30,
+     "nearest": 0.03000858448713184,
+     "min_abs_margin": 0.03000858448713184
+    },
+    {
+     "winner": 176,
+     "rank": 1,
+     "frozen_rank": 31,
+     "needed": 19,
+     "nearest": 0.00615666568619333,
+     "min_abs_margin": 0.00615666568619333
+    },
+    {
+     "winner": 130,
+     "rank": 2,
+     "frozen_rank": 41,
+     "needed": 16,
+     "nearest": 0.011881412349545206,
+     "min_abs_margin": 0.011881412349545206
+    },
+    {
+     "winner": 133,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 30,
+     "nearest": 0.0034212206149492053,
+     "min_abs_margin": 0.0034212206149492053
+    }
+   ]
+  },
+  {
+   "task": "bike",
+   "seed": 70,
+   "steps": [
+    {
+     "winner": 21,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 27,
+     "nearest": 0.15332037125639175,
+     "min_abs_margin": 0.15332037125639175
+    },
+    {
+     "winner": 50,
+     "rank": 1,
+     "frozen_rank": 14,
+     "needed": 31,
+     "nearest": 0.09181544628535931,
+     "min_abs_margin": 0.09181544628535931
+    },
+    {
+     "winner": 76,
+     "rank": 2,
+     "frozen_rank": 6,
+     "needed": 40,
+     "nearest": 0.13262091743771265,
+     "min_abs_margin": 0.13262091743771265
+    },
+    {
+     "winner": 90,
+     "rank": 1,
+     "frozen_rank": 24,
+     "needed": 46,
+     "nearest": 0.05933605697281408,
+     "min_abs_margin": 0.05933605697281408
+    },
+    {
+     "winner": 251,
+     "rank": 1,
+     "frozen_rank": 7,
+     "needed": 53,
+     "nearest": 0.14933990181683576,
+     "min_abs_margin": 0.14933990181683576
+    },
+    {
+     "winner": 248,
+     "rank": 2,
+     "frozen_rank": 19,
+     "needed": 52,
+     "nearest": 0.025110662980727838,
+     "min_abs_margin": 0.025110662980727838
+    },
+    {
+     "winner": 108,
+     "rank": 1,
+     "frozen_rank": 18,
+     "needed": 57,
+     "nearest": 0.1034978472729744,
+     "min_abs_margin": 0.1034978472729744
+    },
+    {
+     "winner": 194,
+     "rank": 1,
+     "frozen_rank": 6,
+     "needed": 52,
+     "nearest": 0.10857548001317063,
+     "min_abs_margin": 0.10857548001317063
+    }
+   ]
+  },
+  {
+   "task": "bike",
+   "seed": 71,
+   "steps": [
+    {
+     "winner": 36,
+     "rank": 2,
+     "frozen_rank": 1,
+     "needed": 26,
+     "nearest": 0.05831795369362425,
+     "min_abs_margin": 0.05831795369362425
+    },
+    {
+     "winner": 143,
+     "rank": 1,
+     "frozen_rank": 9,
+     "needed": 20,
+     "nearest": 0.5166310217203218,
+     "min_abs_margin": 0.5166310217203218
+    },
+    {
+     "winner": 12,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 34,
+     "nearest": 0.1234940964057678,
+     "min_abs_margin": 0.1234940964057678
+    },
+    {
+     "winner": 230,
+     "rank": 2,
+     "frozen_rank": 1,
+     "needed": 60,
+     "nearest": 0.04461077384427092,
+     "min_abs_margin": 0.04461077384427092
+    },
+    {
+     "winner": 138,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 21,
+     "nearest": 0.6780340596434726,
+     "min_abs_margin": 0.6780340596434726
+    },
+    {
+     "winner": 210,
+     "rank": 1,
+     "frozen_rank": 6,
+     "needed": 26,
+     "nearest": 0.09519225014762789,
+     "min_abs_margin": 0.09519225014762789
+    },
+    {
+     "winner": 125,
+     "rank": 1,
+     "frozen_rank": 3,
+     "needed": 17,
+     "nearest": 0.15641661743889657,
+     "min_abs_margin": 0.15641661743889657
+    },
+    {
+     "winner": 53,
+     "rank": 1,
+     "frozen_rank": 26,
+     "needed": 41,
+     "nearest": 0.13678198212418202,
+     "min_abs_margin": 0.13678198212418202
+    }
+   ]
+  },
+  {
+   "task": "bike",
+   "seed": 72,
+   "steps": [
+    {
+     "winner": 235,
+     "rank": 1,
+     "frozen_rank": 12,
+     "needed": 17,
+     "nearest": 1.0533147436632149,
+     "min_abs_margin": 1.0533147436632149
+    },
+    {
+     "winner": 84,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 10,
+     "nearest": 0.9636517869919317,
+     "min_abs_margin": 0.9636517869919317
+    },
+    {
+     "winner": 59,
+     "rank": 1,
+     "frozen_rank": 6,
+     "needed": 38,
+     "nearest": 0.06564596267498146,
+     "min_abs_margin": 0.06564596267498146
+    },
+    {
+     "winner": 213,
+     "rank": 1,
+     "frozen_rank": 23,
+     "needed": 66,
+     "nearest": 0.2424165677612926,
+     "min_abs_margin": 0.2424165677612926
+    },
+    {
+     "winner": 70,
+     "rank": 1,
+     "frozen_rank": 10,
+     "needed": 54,
+     "nearest": 0.0130638929213589,
+     "min_abs_margin": 0.0130638929213589
+    },
+    {
+     "winner": 23,
+     "rank": 2,
+     "frozen_rank": 8,
+     "needed": 59,
+     "nearest": 0.39173480722689824,
+     "min_abs_margin": 0.39173480722689824
+    },
+    {
+     "winner": 14,
+     "rank": 1,
+     "frozen_rank": 2,
+     "needed": 49,
+     "nearest": 0.133650174888146,
+     "min_abs_margin": 0.133650174888146
+    },
+    {
+     "winner": 180,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 60,
+     "nearest": 0.05701316603688156,
+     "min_abs_margin": 0.05701316603688156
+    }
+   ]
+  },
+  {
+   "task": "bike",
+   "seed": 73,
+   "steps": [
+    {
+     "winner": 28,
+     "rank": 1,
+     "frozen_rank": 1,
+     "needed": 36,
+     "nearest": 0.0270628122985066,
+     "min_abs_margin": 0.0270628122985066
+    },
+    {
+     "winner": 205,
+     "rank": 1,
+     "frozen_rank": 16,
+     "needed": 33,
+     "nearest": 0.03817331644632915,
+     "min_abs_margin": 0.03817331644632915
+    },
+    {
+     "winner": 148,
+     "rank": 2,
+     "frozen_rank": 9,
+     "needed": 29,
+     "nearest": 0.6994506528921001,
+     "min_abs_margin": 0.6994506528921001
+    },
+    {
+     "winner": 250,
+     "rank": 1,
+     "frozen_rank": 6,
+     "needed": 22,
+     "nearest": 1.55639903673719,
+     "min_abs_margin": 1.55639903673719
+    },
+    {
+     "winner": 220,
+     "rank": 1,
+     "frozen_rank": 17,
+     "needed": 79,
+     "nearest": 0.001744973323656751,
+     "min_abs_margin": 0.001744973323656751
+    },
+    {
+     "winner": 166,
+     "rank": 1,
+     "frozen_rank": 8,
+     "needed": 15,
+     "nearest": 0.19447520167199173,
+     "min_abs_margin": 0.19447520167199173
+    },
+    {
+     "winner": 143,
+     "rank": 2,
+     "frozen_rank": 19,
+     "needed": 58,
+     "nearest": 0.08330456769863126,
+     "min_abs_margin": 0.08330456769863126
+    },
+    {
+     "winner": 217,
+     "rank": 1,
+     "frozen_rank": 20,
+     "needed": 25,
+     "nearest": 0.11553397119065067,
+     "min_abs_margin": 0.11553397119065067
+    }
+   ]
+  }
+ ]
+}

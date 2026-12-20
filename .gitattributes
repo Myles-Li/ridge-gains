@@ -1,5 +1,6 @@
 # Preserve the archived file hashes across operating systems.
 * -text
 *.pdf binary
-# The archived GPU pilot was recorded with CRLF. Keep its original SHA-256.
+# Preserve the original SHA-256 of the two GPU records written with CRLF.
 benchmark/gpu/pilot.json whitespace=cr-at-eol
+benchmark/gpu/screen.json whitespace=cr-at-eol

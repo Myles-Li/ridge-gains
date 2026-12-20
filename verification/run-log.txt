@@ -54,4 +54,27 @@ cuda/incremental top8: full 23.551 ms, method 17.556 ms, ratio 0.749, faster 12/
   on the full path: 69/128 in top eight, worst frozen rank 68
 Table 7 and all archived paths checked.
 
+--- Fixed widths and diagnostic controls ---
+Seeds 60-63: max winner rank 8, max required 98, frozen top eight 69/128, failing states [117, 47, 16, 0], paths [16, 9, 6, 0]
+Seeds 70-73: max winner rank 4, max required 92, frozen top eight 62/128, failing states [120, 52, 25, 0], paths [16, 10, 6, 0]
+Repeats 6, 32 groups, 224 final paths, max absolute MSE difference from Table 7 0
+Repeats 1, 32 groups, 224 final paths, max absolute MSE difference from Table 7 0
+rebuild: paired sync difference 1.160 ms, positive in 15/16
+  full 38.982 ms, ratio 1.000, fallback 0, wins []
+  reuse 43.844 ms, ratio 1.147, fallback 0, wins []
+  forced 42.649 ms, ratio 1.111, fallback 0, wins []
+  oracle 41.396 ms, ratio 1.067, fallback 0, wins []
+  k32 75.274 ms, ratio 1.944, fallback 9, wins ['power-61', 'power-62', 'power-63']
+  k64 38.546 ms, ratio 1.504, fallback 6, wins ['bike-62', 'bike-63', 'power-60', 'power-61', 'power-62', 'power-63']
+  k128 41.280 ms, ratio 1.063, fallback 0, wins []
+incremental: paired sync difference 2.184 ms, positive in 14/16
+  full 23.840 ms, ratio 1.000, fallback 0, wins []
+  reuse 32.550 ms, ratio 1.384, fallback 0, wins []
+  forced 31.666 ms, ratio 1.361, fallback 0, wins []
+  oracle 30.004 ms, ratio 1.257, fallback 0, wins []
+  k32 47.586 ms, ratio 2.002, fallback 9, wins []
+  k64 26.389 ms, ratio 1.893, fallback 6, wins ['bike-62']
+  k128 25.082 ms, ratio 1.053, fallback 0, wins ['bike-62', 'bike-63', 'wine-60', 'wine-61']
+Table 8, fixed-width decisions and replay controls checked.
+
 PASS. Manuscript checks, archived measurements, mathematical tests and certificate replay matched.

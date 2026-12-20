@@ -7,18 +7,20 @@ r=PdfReader(str(d/"output"/"pdf"/"ridge-gains.pdf"))
 s=(d/"ridge-gains.typ").read_text(encoding="utf-8")
 assert not r.metadata.author and not getattr(r.xmp_metadata,'dc_creator',None)
 assert r.metadata.title==re.search(r'#let title = "([^"]+)"',s).group(1)
-assert len(r.pages)==19
+assert len(r.pages)==21
 links=set()
 for n,p in enumerate(r.pages,1):
     t=p.extract_text()
     assert not re.search(r'[\u3400-\u9fff\ufffd]',t)
     assert not re.search(r'\banonymous\b',t,re.I)
-    assert len(t)>1100 and '18 December 2026' in t
+    assert len(t)>1100 and '20 December 2026' in t
     if n==19:
         assert all(x in t for x in ('1.185', '1.156', '1.524', '0.656'))
+    if n==21:
+        assert all(x in t for x in ('1.147', '1.504', '1.893', '2.184', '117', '120'))
     for annot in p.get('/Annots',[]):
         uri=annot.get_object().get('/A',{}).get('/URI')
         if uri: links.add(str(uri))
 assert links==set(re.findall(r'"(https://[^"]+)"',s))
-assert len(links)==23
-print("PASS. 19 pages, 23 distinct external links, matching title, no author metadata or placeholder.")
+assert len(links)==24
+print("PASS. 21 pages, 24 distinct external links, matching title, no author metadata or placeholder.")

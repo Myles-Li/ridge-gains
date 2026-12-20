@@ -6,6 +6,16 @@ Suppose you can add one neuron to a model and then adjust all its output weights
 
 This project separates what can be inferred when a neuron's weights are hidden from what can be computed when they are known. It gives a worst-case bound for the first problem, a screening rule for the second and a way to check a proposed winner with exact arithmetic.
 
+## How many candidates do we have to keep?
+
+[20 December 2026 study](benchmark/gpu/SCREENING.md) · [Cutoff and counterexample in Lean](lean/Ridge/Shortlist.lean) · [Offline check](benchmark/gpu/screen_report.py)
+
+On one White Wine step, the winning neuron ranked **second** by its upper bound. Yet 98 of 256 bounds were high enough to challenge the winning score after the numerical allowance. The first eight included the winner. The exclusion test still had to reject that list.
+
+Appendix B gives the exact width required by this strict test under real arithmetic. It also constructs eight observations on which any number of other candidates can rank above the unique winner. Across the 16 original splits of four datasets and 16 additional splits of the same sources, the top eight by **prefix bound** included the full-scoring winner in all 256 comparisons. The simpler **frozen score** included it in 131 of 256. Neither ranking alone is a guarantee.
+
+On a GeForce RTX 4060 Laptop GPU, even supplying the dynamic method with previously recorded survivor lists left it slower than full scoring in every pair. Replay is a diagnostic. The implementable fixed-width variants sometimes won, but a single failed margin triggered an eight-step restart. The [paired timings](benchmark/gpu/SCREENING.md#table-8) include that cost.
+
 ## Does less arithmetic save time?
 
 [18 December 2026 study](benchmark/gpu/README.md) · [Table 7 and raw timings](benchmark/gpu/README.md#recompute-the-table-offline) · [Recompute without a GPU](benchmark/gpu/report.py)
@@ -17,7 +27,7 @@ On four UCI datasets, the prefix rule matched full scoring in **128 of 128 steps
 | Rebuild at each step | 0.763 | 1.156 |
 | Extend the previous factor | 0.656 | 1.524 |
 
-Each number is the median of 16 paired ratios of prefix time to full time. Values below one favor screening. On this GPU, full scoring was faster. Keeping only the eight best frozen scores was often faster still, but excluded the winner in 59 of 128 comparisons starting from the same model. In a separate near-tie test, full and prefix scoring chose the same **wrong** index. The independent certificate below can check such decisions rigorously.
+Each number is the median of 16 paired ratios of prefix time to full time. Values below one favor screening. On this GPU, full scoring was faster. On the original splits, keeping only the eight best frozen scores was often faster still, but excluded the winner in 59 of 128 comparisons at the same model state. In a separate near-tie test, full and prefix scoring chose the same **wrong** index. The independent certificate below can check such decisions rigorously.
 
 ## Verified decisions
 
@@ -25,7 +35,7 @@ Each number is the median of 16 paired ratios of prefix time to full time. Value
 
 A tiny difference in scores need not make a decision sensitive to labels. With a penalized constant, labels $(2,1)$ and penalty one, the columns $(1,0)$ and $(1,2^{-55})$ have gains that round to the same binary64 value. The second column wins even if **each label changes by up to $1/4-10^{-16}$**. At the shift $(1/4,-1/4)$ the first column strictly wins. Lean checks both comparisons directly against all refits.
 
-Sections 12–15 of the 19-page manuscript give a rational certificate for a proposed winner, joint label and activation error bounds, and a second test for strict leadership under label changes. For a quick check with Python 3.10 or newer, run
+Sections 12–15 of the 21-page manuscript give a rational certificate for a proposed winner, joint label and activation error bounds, and a second test for strict leadership under label changes. For a quick check with Python 3.10 or newer, run
 
 ```sh
 python -B certificates/example.py
@@ -69,6 +79,8 @@ The [main theorem](lean/Ridge/Gap.lean) gives a gain of at least $1/12$ on the s
 | Can a change in the clause rows alone force a linear gap? | [`Ridge.Family.explicit_gap`](lean/Ridge/Family.lean) |
 | What would a sufficiently tight one-sided estimate decide? | [`Ridge.approximation_test`](lean/Ridge/Family.lean) |
 | How large can the factor be with exact summaries and bounded row norms? | [`Ridge.Screen.linear_upper`](lean/Ridge/Upper.lean) |
+| When is a fixed shortlist wide enough for strict exclusion? | [`Ridge.Screen.cutoff_iff`](lean/Ridge/Shortlist.lean) |
+| Can the unique winner rank last by upper bound? | [`Ridge.Screen.many_decoys`](lean/Ridge/Shortlist.lean) |
 | Can the prefix rule discard a winning refit or an earlier tie? | [`Ridge.Screen.no_false_discard`](lean/Ridge/Screening.lean) |
 
 The [formalization notes](lean/README.md) record assumptions, scope and replay instructions. The gap proof starts from the normalized ReLU rows of Table 3. The numerical certificates apply to explicitly supplied finite pools. The paper's bit-complexity arguments, including NP-completeness, remain outside the formalization.
