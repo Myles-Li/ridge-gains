@@ -45,3 +45,10 @@ import Ridge
 #print axioms Ridge.Screen.path_cutoff_iff
 #print axioms Ridge.Screen.one_row_data
 #print axioms Ridge.Screen.many_decoys
+#print axioms Ridge.Repair.leading_le
+#print axioms Ridge.Repair.first_failure
+#print axioms Ridge.Repair.saved_state
+#print axioms Ridge.Repair.suffix_replay
+#print axioms Ridge.Repair.rechecked
+#print axioms Ridge.Probe.stale
+#print axioms Ridge.Repair.ridge_recovery

@@ -77,4 +77,31 @@ incremental: paired sync difference 2.184 ms, positive in 14/16
   k128 25.082 ms, ratio 1.053, fallback 0, wins ['bike-62', 'bike-63', 'wine-60', 'wine-61']
 Table 8, fixed-width decisions and replay controls checked.
 
+--- Checkpoint recovery and stress probes ---
+Exact tentative and dense paths (zero-based): [0, 7, 1] [0, 0, 0]
+Max absolute differences, H L beta r: 0 3.786e-12 0 0
+Max held-out MSE difference: 0
+Policy width retries retained rechecked | whole/full | suffix recheck online (vs whole, vs full, wins vs whole/full)
+rebuild 32 9 13 47 1.953 0.977 1.651 15/3 0.749 1.376 13/3 0.544 1.055 12/3
+rebuild 64 6 8 16 1.600 0.980 1.521 13/6 0.964 1.097 11/6 1.021 1.057 7/2
+rebuild 96 1 6 1 1.015 0.997 1.011 13/3 0.996 1.011 12/4 1.032 1.050 2/0
+rebuild 128 0 0 0 1.059 0.996 1.053 12/0 0.996 1.055 12/0 1.032 1.095 1/0
+incremental 32 9 13 47 2.036 0.943 1.859 13/0 0.909 1.722 14/0 0.580 1.185 11/0
+incremental 64 6 8 16 1.894 0.958 1.748 12/0 0.979 1.385 11/0 1.072 1.262 6/0
+incremental 96 1 6 1 1.213 1.003 1.215 8/0 0.969 1.162 11/0 1.108 1.356 1/0
+incremental 128 0 0 0 1.126 0.988 1.117 9/1 1.030 1.157 5/0 1.231 1.415 0/0
+rebuild no rejection 10 vs whole then full: 0.997 1.000 1.040 0.972 0.971 1.025
+rebuild all retries 6 vs whole then full: 0.944 0.583 0.532 1.887 1.157 1.059
+rebuild step one 3 vs whole then full: 0.977 0.601 0.526 1.952 1.198 1.057
+rebuild later 3 vs whole then full: 0.798 0.565 0.535 1.575 1.116 1.060
+incremental no rejection 10 vs whole then full: 0.996 1.000 1.129 1.273 1.266 1.356
+incremental all retries 6 vs whole then full: 0.930 0.676 0.515 2.044 1.506 1.132
+incremental step one 3 vs whole then full: 0.944 0.668 0.511 2.071 1.529 1.096
+incremental later 3 vs whole then full: 0.820 0.684 0.584 1.774 1.484 1.178
+Stress: first disagreements on 14/16 and 4/16 paths per policy. Max beta error 0.
+Location vs initial rebuild pass, first, late, step7: 0.996 1.002 0.826 0.652
+Location vs initial incremental pass, first, late, step7: 0.990 0.975 0.845 0.666
+Cross-run checks and width-64 subset comparisons matched.
+PASS. Recovery paths, deferred margins, factor checks and paired timings.
+
 PASS. Manuscript checks, archived measurements, mathematical tests and certificate replay matched.

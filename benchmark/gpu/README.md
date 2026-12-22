@@ -2,7 +2,7 @@
 
 [Manuscript, Appendix A](../../output/pdf/ridge-gains.pdf#page=19) · [CPU protocol](../PROTOCOL.md) · [Data credits](../PROTOCOL.md#dataset-credits) · [Numerical certificates](../../certificates/README.md)
 
-The [follow-up in Appendix B](SCREENING.md) adds preloaded diagnostic controls, fixed widths with whole-path restarts, and four extra split seeds per source. Its timing includes validation.
+The [follow-up in Appendix B](SCREENING.md) adds preloaded diagnostic controls, fixed widths with whole-path restarts, and four extra split seeds per source. Its timing includes validation. [Appendix C](RECOVERY.md) measures recovery from a failed test, including a separate comparison that holds the starting fit fixed.
 
 In these runs the prefix rule retained the same winners as full scoring and used only 25.4% of the candidate–row pairs in the cross-products. It was slower in **every GPU pair**, including when we updated the Cholesky factors incrementally. On this laptop, full scoring is the faster GPU choice if matching the reference selections matters. A strict guarantee requires a separate check.
 

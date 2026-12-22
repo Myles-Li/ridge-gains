@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 MODULES = ["Model", "Scale", "Rows", "Bounds", "Rounding", "Sound", "Witness",
            "Refit", "Gap", "Family", "Labels", "Screening", "Upper",
            "Dual", "Robust", "Check", "Exact", "Activation", "BoxCheck", "Examples",
-           "Strict", "Close", "Shortlist"]
+           "Strict", "Close", "Shortlist", "Repair", "Probe", "Restore"]
 AUDIT = ["Ridge.normalize", "Ridge.Tail.minimum", "Ridge.linear_gap", "Ridge.threshold",
          "Ridge.indistinguishable", "Ridge.Family.explicit_gap", "Ridge.approximation_test",
          "Ridge.positive_labels", "Ridge.rowTag_inj", "Ridge.Screen.exact_gain",
@@ -46,7 +46,14 @@ AUDIT = ["Ridge.normalize", "Ridge.Tail.minimum", "Ridge.linear_gap", "Ridge.thr
          "Ridge.Screen.cutoff_iff",
          "Ridge.Screen.path_cutoff_iff",
          "Ridge.Screen.one_row_data",
-         "Ridge.Screen.many_decoys"]
+         "Ridge.Screen.many_decoys",
+         "Ridge.Repair.leading_le",
+         "Ridge.Repair.first_failure",
+         "Ridge.Repair.saved_state",
+         "Ridge.Repair.suffix_replay",
+         "Ridge.Repair.rechecked",
+         "Ridge.Probe.stale",
+         "Ridge.Repair.ridge_recovery"]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 

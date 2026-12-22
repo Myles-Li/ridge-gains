@@ -4,6 +4,8 @@
 
 The winner can be easy to guess and expensive to verify. At the seventh step on White Wine, seed 62, the winner ranked **second** by the upper bound, yet the strict test needed **98** candidates to exclude the rest. In the experiment, even a replay supplied with the correct survivor lists lost to full scoring on all 16 splits under each factor policy.
 
+The [follow-up in Appendix C](RECOVERY.md) compares whole-path restarts with retaining the accepted prefix, rescoring rejected steps and switching to dense selection on the first rejection.
+
 ## Table 8
 
 From the repository root with Python 3.10 or newer, run `python -B benchmark/gpu/screen_report.py`. It uses only the standard library and does not need data archives or a GPU.

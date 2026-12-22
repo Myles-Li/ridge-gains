@@ -22,6 +22,9 @@ checked Ridge/Examples.lean
 checked Ridge/Strict.lean
 checked Ridge/Close.lean
 checked Ridge/Shortlist.lean
+checked Ridge/Repair.lean
+checked Ridge/Probe.lean
+checked Ridge/Restore.lean
 checked Ridge.lean
 'Ridge.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ridge.Tail.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -68,6 +71,13 @@ checked Ridge.lean
 'Ridge.Screen.path_cutoff_iff' does not depend on any axioms
 'Ridge.Screen.one_row_data' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ridge.Screen.many_decoys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Repair.leading_le' does not depend on any axioms
+'Ridge.Repair.first_failure' depends on axioms: [propext]
+'Ridge.Repair.saved_state' depends on axioms: [propext]
+'Ridge.Repair.suffix_replay' depends on axioms: [propext]
+'Ridge.Repair.rechecked' depends on axioms: [propext, Quot.sound]
+'Ridge.Probe.stale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ridge.Repair.ridge_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
 Packet replay ACCEPT x 21
 Packet replay REJECT x 18
-PASS. Rebuilt 24 files and checked 45 axiom reports.
+PASS. Rebuilt 27 files and checked 52 axiom reports.

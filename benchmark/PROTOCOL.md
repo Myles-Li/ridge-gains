@@ -1,6 +1,6 @@
 # Benchmark protocol for Table 5
 
-The [matched CPU and GPU comparison](gpu/README.md) in Appendix A uses the primary inputs again. The [fixed-width study](gpu/SCREENING.md) in Appendix B uses the same timed inputs and adds untimed checks on seeds 70–73. Each experiment specifies its own timing boundaries.
+The [matched CPU and GPU comparison](gpu/README.md) in Appendix A uses the primary inputs again. The [fixed-width study](gpu/SCREENING.md) in Appendix B uses the same timed inputs and adds untimed checks on seeds 70–73. The [local recovery study](gpu/RECOVERY.md) in Appendix C reuses the 16 timed inputs and compares checkpoints, additional scoring and switching immediately to full selection. Each experiment specifies its own timing boundaries.
 
 ## Inputs
 

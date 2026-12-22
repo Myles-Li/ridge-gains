@@ -44,7 +44,7 @@
 #block(width:100%,inset:(x:8pt))[
 #set text(size:10.8pt)
 #set par(leading:.55em)
-#emphlabel[Abstract.]When a feature enters a ridge regression, refitting the existing coefficients can change which candidate wins. We bound the gain from a new rectified linear unit (ReLU) when only some activations are observed. The remaining entries are summarized by their inner product with the residual and their squared norm. Allowing arbitrary nonnegative completions can inflate the sharp upper bound by a factor linear in the sample size $N$. Even with the input matrix, a polynomial-time algorithm guaranteeing a one-sided $o(N)$ factor would imply P = NP. The construction uses two penalized existing features, strictly positive residuals, bounded labels, and a feasible candidate on both sides of the gap. A spectral bound matches the order of the gap. We give NP-completeness results for exact comparisons and polynomial-time algorithms under two different rank restrictions. The hardness results concern hidden candidate parameters. For explicit pools we give a rational certificate for the selected index under label and activation errors. A second test decides strict leadership under label changes after refitting. We characterize when a fixed shortlist passes a strict exclusion test. On one laptop GPU, dynamic screening took longer than full scoring even with precomputed survivor lists.
+#emphlabel[Abstract.]When a feature enters a ridge regression, refitting the existing coefficients can change which candidate wins. We bound the gain from a new rectified linear unit (ReLU) when only some activations are observed. The remaining entries are summarized by their inner product with the residual and their squared norm. Allowing arbitrary nonnegative completions can inflate the sharp upper bound by a factor linear in the sample size $N$. Even with the input matrix, a polynomial-time algorithm guaranteeing a one-sided $o(N)$ factor would imply P = NP. The construction uses two penalized existing features, strictly positive residuals, bounded labels, and a feasible candidate on both sides of the gap. A spectral bound matches the order of the gap. We give NP-completeness results for exact comparisons and polynomial-time algorithms under two different rank restrictions. The hardness results concern hidden candidate parameters. For explicit pools we give a rational certificate for the selected index under label and activation errors. A second test decides strict leadership under label changes after refitting. We characterize when a fixed shortlist passes a strict exclusion test. On one laptop GPU, dynamic screening lost to full scoring even with precomputed survivor lists. Partial recovery cut restart costs without a consistent advantage over full scoring.
 ]
 #v(13pt)
 
@@ -498,7 +498,7 @@ The accompanying source uses Lean 4.33.1 and a pinned mathlib revision. The veri
 
 #emphlabel[Theorem 1.]The proof starts from the normalized row expressions of Table 3. It checks the score separation over real weights, the specified absolute tolerances, the two-variable denominator minimization and an explicit family with identical summaries. Separate lemmas check numerical side conditions and the linear-order upper bound. The translation to a binary-encoded input matrix, the complexity classifications and the algorithms of Sections 7–10 remain arguments in the text.
 
-#emphlabel[Explicit weights.]Lean checks the gain identity and prefix rule of Section 11 under the stated optimality assumptions, the abstract cutoff and conditional path argument of Appendix B, and the scalar counterexample. Theorems 4 and 5 are supported by the primal–dual identity, a worst-case label calculation and the soundness of rational decision functions over real refits. These functions can reject inconclusive witnesses. The joint test in Section 13 also permits independent per-column activation errors.
+#emphlabel[Explicit weights.]Lean checks the gain identity and prefix rule of Section 11 under the stated optimality assumptions, the cutoff and scalar counterexample of Appendix B, and the recovery argument of Appendix C. Theorems 4 and 5 are supported by the primal–dual identity, a worst-case label calculation and the soundness of rational decision functions over real refits. These functions can reject inconclusive witnesses. The joint test in Section 13 also permits independent per-column activation errors.
 
 #emphlabel[Reoptimization.]Theorem 6 uses the linear tests and an attaining point as hypotheses. The formal development links the response vectors to the ridge gains under the normal equations and optimality conditions. The two-row result in Section 15 is checked directly, without assumptions about a numerical optimizer.
 
@@ -508,7 +508,7 @@ The accompanying source uses Lean 4.33.1 and a pinned mathlib revision. The veri
 #note[Tables 5–8 use four datasets from the UCI Machine Learning Repository under #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0]. We standardized features and targets using training statistics. The data sources are #link("https://doi.org/10.24432/C5PK67")[Yeh, Concrete Compressive Strength (1998)], #link("https://doi.org/10.24432/C56S3T")[Cortez et al., Wine Quality (2009), white wine only], #link("https://doi.org/10.24432/C5002N")[Tfekci and Kaya, Combined Cycle Power Plant (2014), first sheet], and #link("https://doi.org/10.24432/C5W894")[Fanaee-T, Bike Sharing (2013), hourly observations]. For Bike Sharing we removed the row identifier, date, and both component counts. The archive includes timings, chosen indices, audit summaries, scripts and synthetic certificates. Table 6 uses seeds 60–63. Real-data packets can be generated locally from the cited archives.]
 
 == Contributions and disclosure
-#note[An internal research discussion suggested the weights $(3,1,1,1)$ and auxiliary constraints in the positive-residual construction. The present argument combines them with free outputs, perturbation estimates, and a finite certificate for exact comparisons. Exploratory GPU runs motivated Appendices A and B. Generative AI assisted with derivations, searches, drafting, experiments and Lean proofs. The new certificates apply established duality and fractional programming to a finite refit comparison. We make no priority claim for those general techniques. The manuscript has not undergone external peer review.]
+#note[An internal research discussion suggested the weights $(3,1,1,1)$ and auxiliary constraints in the positive-residual construction. The present argument combines them with free outputs, perturbation estimates, and a finite certificate for exact comparisons. GPU studies motivated Appendices A–C. Generative AI assisted with derivations, searches, drafting, experiments and Lean proofs. The new certificates apply established duality and fractional programming to a finite refit comparison. We make no priority claim for those general techniques. The manuscript has not undergone external peer review.]
 
 #note[*Dataset publication credits.* Concrete data © Prof. I-Cheng Yeh. See Yeh, _Cement and Concrete Research_ 28, 1797–1808 (1998), Cortez et al., _Decision Support Systems_ 47, 547–553 (2009), Tüfekci, _International Journal of Electrical Power & Energy Systems_ 60, 126–140 (2014), Kaya, Tüfekci and Gürgen, ICETCEE, 13–18 (2012), and Fanaee-T and Gama, _Event labeling combining ensemble detectors and background knowledge_, #box[doi:10.1007/s13748-013-0040-3].]
 
@@ -616,3 +616,68 @@ Replay lost every pair. Adding synchronization increased median paired time by 1
 In an independent QR calculation, the full winner was among the eight largest *prefix bounds* at all 128 states. The frozen ranking put it in the first eight only 69 times. Width eight failed the exclusion test at 117 states. At step seven on white wine, seed 62, the winner ranked second but the test required 98 slots. A separate GPU run logged all 768 tentative choices across three widths and two policies. Each matched full scoring even before restart. Every restart agreed with the QR test.
 
 On four further seeds per dataset (70–73), the largest winner rank was four and the largest required width was 92. Width eight failed at 120 of 128 states. These untimed splits reuse the same sources. They give no guarantee for other pools, as Section B.2 shows.
+
+#pagebreak()
+= Appendix C. Recovering from a failed test
+
+A failed test need not force a complete restart. Suppose the first six steps pass and the seventh fails. We can restore the fit after step six and score all columns at steps seven and eight. We can sometimes do even less. If a full comparison confirms the seventh choice, the state used at step eight is still valid.
+
+== C.1. Which decisions can be kept?
+
+Include the step number and all data needed to continue in the state $s$. At that state let $p(s)$ and $f(s)$ be the tentative and full winning indices, with the same tie rule. Both runs update by $A(s,j)$ after selecting index $j$. Let $T(s)$ be any test whose success implies $p(s)=f(s)$. For example, Proposition B.1 supplies such a test under its exact bounds.
+
+#statement[#emphlabel[Proposition C.1.]Run $n$ tentative steps. Let $d$ count consecutive passes from the start, up to $n$. The same test on the full trajectory gives the same $d$. Retain the first $d$ choices and restore their final state. Full selection for the remaining $n-d$ steps reproduces every index and post-update state of the full run. The conclusion also holds if a failed test is accepted after checking $p(s)=f(s)$ by full scoring at its saved state.]
+
+Both runs start in the same state. At each passing step they choose the same index and apply the same update, so they reach the same next state. They therefore encounter the same first rejection, if any. Induction from the common checkpoint now gives the full suffix. For the last assertion replace $T$ by $T or (p=f)$. Even if we check several rejected steps in advance, no decision after the first disagreement is used. #qed
+
+== C.2. Why a single edit can be wrong
+
+Take the eight rows and penalized intercept of Section B.2. Represent each column by its first and repeated values. Use width one and indices starting at zero. The three pools, each padded to eight with zeros, are
+$ {(1/4,1/4)}, quad {(1,5/4),(0,2),dots,(0,8)}, quad {(1,2),(2,1)}. $
+The tentative choices are $(0,7,1)$. The first test passes and the second fails. Full selection gives $(0,0,0)$. Even a full third comparison after the wrong second choice prefers index one. Editing only the second index therefore leaves a wrong third choice. After the correct second choice, the third-step full gains are 11.125 and 8.910, rounded to three decimals. After the incorrect choice they are 13.118 and 25.900.
+
+To reproduce this calculation let $(a_i,b_i)$ be the two row values of each existing column, including the intercept. On vectors with this row pattern, $I+H H^tr$ acts by the matrix
+$ mat(1+sum a_i^2, 7sum a_i b_i; sum a_i b_i, 1+7sum b_i^2). $
+Solve with right-hand sides $(9,9)$ and the candidate. Use weights one and seven in the inner products for the gain. Lean and a separate Python calculation check the resulting rational comparisons.
+
+Value speculation already uses validation and re-execution #refs[20]. Blockwise decoding also keeps a verified greedy prefix #refs[21]. Our question is how much a ridge implementation gains by retaining the fit and checking only uncertain selections.
+
+#refentry(20,"https://liberty.princeton.edu/Publications/pldi10_specpl.pdf")[P. Prabhu, G. Ramalingam and K. Vaswani. Safe programmable speculative parallelism. _PLDI_, 2010, p. 2 of the linked manuscript.]
+#refentry(21,"https://arxiv.org/abs/1811.03115")[M. Stern, N. Shazeer and J. Uszkoreit. Blockwise parallel decoding for deep autoregressive models. _NeurIPS_, 2018, §3.]
+
+#pagebreak()
+= Appendix C continued. Charging for recovery
+
+== C.3. Three ways to recover
+
+*Suffix* saves the design, factor, coefficients and residual before each choice. It checks all margins at the end and rolls back to the first rejection. Out-of-place updates let us keep references to existing tensors. *Recheck* also scores every rejected pool in full at its saved state. It rolls back only to the first changed index. *Online* checks each margin immediately and switches to full scoring from the first rejection. It reuses that step's activations and needs no saved path.
+
+#cap(9)[Paired time ratios for 16 splits per row. $W$ denotes the original method with a whole restart on failure, $F$ direct full scoring. The first three counts give restarted paths, steps retained on those paths by Suffix, and pools rescored by Recheck. Each method reports its time relative to $W$ and $F$, then wins against each. Smaller ratios are better.]
+#block[
+#set text(size:8.7pt)
+#set par(leading:.40em,justify:false)
+#table(columns:(auto,auto,auto,auto,auto,1fr,1fr,1fr,auto,1fr,1fr,auto,1fr,1fr,auto),
+ stroke:(x,y)=>(bottom:.40pt+rgb("#becfd1")),fill:(x,y)=>if y<=1 {tint},
+ inset:(x:2.25pt,y:3.9pt),align:(x,y)=>if x==0 {left} else {right},
+ table.cell(colspan:6,align:center)[*Reference and counts*],
+ table.cell(colspan:3,align:center)[*Suffix*],table.cell(colspan:3,align:center)[*Recheck*],table.cell(colspan:3,align:center)[*Online*],
+ [*Factor*],[$k$],[*Run*],[*Keep*],[*Test*],[$W\/F$],[/$W$],[/$F$],[*Wins*],[/$W$],[/$F$],[*Wins*],[/$W$],[/$F$],[*Wins*],
+ [rebuild],[32],[9],[13],[47],[1.953],[0.977],[1.651],[15/3],[0.749],[1.376],[13/3],[0.544],[1.055],[12/3],
+ [rebuild],[64],[6],[8],[16],[1.600],[0.980],[1.521],[13/6],[0.964],[1.097],[11/6],[1.021],[1.057],[7/2],
+ [rebuild],[96],[1],[6],[1],[1.015],[0.997],[1.011],[13/3],[0.996],[1.011],[12/4],[1.032],[1.050],[2/0],
+ [rebuild],[128],[0],[0],[0],[1.059],[0.996],[1.053],[12/0],[0.996],[1.055],[12/0],[1.032],[1.095],[1/0],
+ [incremental],[32],[9],[13],[47],[2.036],[0.943],[1.859],[13/0],[0.909],[1.722],[14/0],[0.580],[1.185],[11/0],
+ [incremental],[64],[6],[8],[16],[1.894],[0.958],[1.748],[12/0],[0.979],[1.385],[11/0],[1.072],[1.262],[6/0],
+ [incremental],[96],[1],[6],[1],[1.213],[1.003],[1.215],[8/0],[0.969],[1.162],[11/0],[1.108],[1.356],[1/0],
+ [incremental],[128],[0],[0],[0],[1.126],[0.988],[1.117],[9/1],[1.030],[1.157],[5/0],[1.231],[1.415],[0/0],
+)
+]
+#note[Same GPU and splits as Table 8. Within each split, width and factor policy we took the median of eight timings per method, then formed ratios before taking medians across splits. Four shuffled orders alternated with their reversals after warm-up. Synchronized elapsed time includes the initial fit, state retention, checks, copies, recovery, recomputation and index transfer. Input staging, held-out prediction and comparison with the reference are excluded.]
+
+== C.4. A faster recovery can still lose to full scoring
+
+At width 64, six paths restarted. Three failed on the first step. Over all six restarts, Online took 0.532 and 0.515 times the whole-restart time with rebuilt and incremental factors, respectively. Its ratios to direct full scoring were 1.059 and 1.132. On the ten paths without rejection its ratios to the whole method were 1.040 and 1.129. Suffix also used more memory. Peak extra tensor storage during warm-up rose from 30.1 to 62.5 MiB.
+
+A separate control kept the same checkpoints but restarted at the initial fit on any rejection. For the three width-64 splits first rejected after step one, Suffix took 0.826 and 0.845 times that control's time. For first-step failures the two did the same work (1.002 and 0.975). The seventh-step failure on white wine at width 96 gave ratios of 0.652 and 0.666. We selected this late case after inspecting its cutoff.
+
+All timed choices matched full scoring. The tentative paths at these widths already had the right indices. An untimed GPU stress test at widths one and four produced disagreements on 14 and four paths respectively under each policy. All three recovery methods restored all eight choices in every case. We retain the numerical limitation of Section 15. Neither a positive floating-point margin nor a full restart certifies the exact answer.

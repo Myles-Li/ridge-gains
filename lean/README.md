@@ -11,7 +11,7 @@ lake exe cache get
 lake env python3 -B replay.py
 ```
 
-The first command obtains mathlib's compiled dependencies. The second compiles each of the 24 library source files in dependency order using one Lean worker, writes the outputs to a fresh temporary directory and runs [Audit.lean](Audit.lean). The recorded run used the cached dependencies at the locked revisions. Only `propext`, `Classical.choice` and `Quot.sound` are allowed in the 45 reports. The replay also runs the Lean packet reader on the included synthetic certificates. No raw datasets, trained model or numerical solver are needed.
+The first command obtains mathlib's compiled dependencies. The second compiles each of the 27 library source files in dependency order using one Lean worker, writes the outputs to a fresh temporary directory and runs [Audit.lean](Audit.lean). The recorded run used the cached dependencies at the locked revisions. Only `propext`, `Classical.choice` and `Quot.sound` are allowed in the 52 reports. The replay also runs the Lean packet reader on the included synthetic certificates. No raw datasets, trained model or numerical solver are needed.
 
 For normal interactive development, use `lake build` followed by `lake env lean Audit.lean`. For the explicit serial replay with dependencies already on `LEAN_PATH`, run `python3 -B replay.py` directly with the pinned Lean executable on `PATH`.
 
@@ -39,6 +39,16 @@ Theorem 1 compares two questions about a candidate whose generating weights are 
 * `one_row_data` verifies the optimal old fit and the prefix minimizer for the eight-row construction. `many_decoys` constructs arbitrarily many distinct amplitudes. Each rival has a strictly larger prefix bound and loses to an explicit fit of the target even after optimizing both of its own coefficients. The Lean proof uses grouped scalar inputs. The ReLU realization is given in Section B.2.
 
 The statements do not verify PyTorch ordering, finite precision, scheduling, elapsed time or the Python implementation of fallback. The separate theorem on upper bounds from a partial ridge fit is `prefix_bound`.
+
+## Local recovery
+
+Appendix C, Proposition C.1 specifies a finite sequence of deterministic updates. The state must contain all information that affects future choices, including the pool schedule. The tentative and dense selectors use the same update on a given index.
+
+* [Repair](Ridge/Repair.lean) proves that the accepted length is bounded by the horizon (`leading_le`), that the tentative and full paths encounter the first failure together (`first_failure`) and that the checkpoint is the same (`saved_state`). Under sound passes, `suffix_replay` recovers the entire list of indices and post-states. `rechecked` allows the decision test to be enlarged by a comparison with the full winner.
+* [Restore](Ridge/Restore.lean) connects both variants to the finite-pool theorem in [Shortlist](Ridge/Shortlist.lean). `ridge_recovery` requires true upper bounds, the correct local and full maximizers including ties, a subset of candidates and a strict passing test against the omitted upper bounds. It derives agreement on a pass. The dense continuation is deterministic. A size cutoff is unnecessary once these hypotheses hold.
+* [Probe](Ridge/Probe.lean) checks the exact rational comparisons in Section C.2 by kernel reduction (`stale`). It uses the displayed two-row-type formula, omitting repeated zero rivals. It does not verify the general matrix reduction or the PyTorch program.
+
+These statements do not prove that a binary64 pass is sound, that a device checkpoint is uncorrupted or that a particular policy will save time. The [measured protocol](../benchmark/gpu/RECOVERY.md) and [failure probes](../benchmark/gpu/test_repair.py) address those limitations separately.
 
 ## Numerical decisions and uncertainty
 

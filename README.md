@@ -6,6 +6,14 @@ Suppose you can add one neuron to a model and then adjust all its output weights
 
 This project separates what can be inferred when a neuron's weights are hidden from what can be computed when they are known. It gives a worst-case bound for the first problem, a screening rule for the second and a way to check a proposed winner with exact arithmetic.
 
+## Can we keep the work done before a failed test?
+
+[Recovery study](benchmark/gpu/RECOVERY.md) · [Implementation](benchmark/gpu/repair.py) · [Proposition C.1](lean/Ridge/Restore.lean) · [Offline check](benchmark/gpu/recovery_report.py)
+
+Suppose a shortlist is good enough for the first six choices and fails at the seventh. Saving the sixth fit lets us recompute just two steps. If a full comparison confirms the seventh choice, even that rollback may be unnecessary. If it changes the winner, keeping the old eighth choice can be wrong. Appendix C gives an explicit example and a Lean proof of the recovery rule under sound tests and deterministic updates.
+
+With 64 candidates retained out of 256, the test rejected six of 16 paths on one GPU. Checking after every step roughly halved the time of those six paths compared with restarting from scratch after eight steps. On the ten paths that passed, the extra checks cost time. Across all 16 splits, **direct full scoring still had the better paired median** under both factor policies. The [matched controls](benchmark/gpu/RECOVERY.md#when-did-recovery-help) include the cost of saved tensors, waits and recomputation.
+
 ## How many candidates do we have to keep?
 
 [20 December 2026 study](benchmark/gpu/SCREENING.md) · [Cutoff and counterexample in Lean](lean/Ridge/Shortlist.lean) · [Offline check](benchmark/gpu/screen_report.py)
@@ -80,6 +88,7 @@ The [main theorem](lean/Ridge/Gap.lean) gives a gain of at least $1/12$ on the s
 | What would a sufficiently tight one-sided estimate decide? | [`Ridge.approximation_test`](lean/Ridge/Family.lean) |
 | How large can the factor be with exact summaries and bounded row norms? | [`Ridge.Screen.linear_upper`](lean/Ridge/Upper.lean) |
 | When is a fixed shortlist wide enough for strict exclusion? | [`Ridge.Screen.cutoff_iff`](lean/Ridge/Shortlist.lean) |
+| When may we keep a prefix after a rejected test? | [`Ridge.Repair.ridge_recovery`](lean/Ridge/Restore.lean) |
 | Can the unique winner rank last by upper bound? | [`Ridge.Screen.many_decoys`](lean/Ridge/Shortlist.lean) |
 | Can the prefix rule discard a winning refit or an earlier tie? | [`Ridge.Screen.no_false_discard`](lean/Ridge/Screening.lean) |
 
