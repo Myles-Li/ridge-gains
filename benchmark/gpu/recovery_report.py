@@ -270,9 +270,11 @@ def main():
         location(read(args.location or HERE/"location.json"), not args.location)
     if archive:
         crosscheck(cases)
-        src = (HERE.parent.parent/"ridge-gains.typ").read_text(encoding="utf-8")
+        src = (HERE.parent.parent/"paper.tex").read_text(encoding="utf-8")
         for row in lines:
-            assert ",".join("["+x+"]" for x in row) in src, row
+            # Table 9 repeats factor and width in both panels.
+            for panel in (row[:9], row[:2] + row[9:]):
+                assert " & ".join(panel) + r" \\" in src.splitlines(), panel
     print("PASS. Recovery paths, deferred margins, factor checks and paired timings.")
 
 

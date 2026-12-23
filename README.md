@@ -1,10 +1,12 @@
 # Exact Screening and Approximation Limits for Ridge Gains from Partial ReLU Activations
 
-[Research manuscript (PDF)](output/pdf/ridge-gains.pdf) · [Lean proofs](lean/README.md) · [Typst source](ridge-gains.typ) · [Reproduction instructions](REPRODUCING.md) · [Benchmark protocol](benchmark/PROTOCOL.md)
+[Research manuscript (PDF)](output/pdf/ridge-gains.pdf) · [Lean proofs](lean/README.md) · [LaTeX source](paper.tex) · [Build the PDF](REPRODUCING.md#build-and-inspect-the-pdf) · [Reproduction instructions](REPRODUCING.md) · [Benchmark protocol](benchmark/PROTOCOL.md)
 
 Suppose you can add one neuron to a model and then adjust all its output weights. A neuron that looks best with the old weights fixed can lose after that adjustment. Can you rule out poor choices early and still pick the same winner as a full search?
 
 This project separates what can be inferred when a neuron's weights are hidden from what can be computed when they are known. It gives a worst-case bound for the first problem, a screening rule for the second and a way to check a proposed winner with exact arithmetic.
+
+**Preprint v1.3.1.** The [26-page paper](output/pdf/ridge-gains.pdf) retains the proofs, measurements and three appendices from [v1.3.0](https://github.com/Myles-Li/ridge-gains/releases/tag/v1.3.0). The new edition uses the JMLR preprint layout. The offline checks now compare the experimental records directly with the LaTeX tables. The [Lean package](lean/README.md) remains at 1.3.0.
 
 ## Can we keep the work done before a failed test?
 
@@ -43,7 +45,7 @@ Each number is the median of 16 paired ratios of prefix time to full time. Value
 
 A tiny difference in scores need not make a decision sensitive to labels. With a penalized constant, labels $(2,1)$ and penalty one, the columns $(1,0)$ and $(1,2^{-55})$ have gains that round to the same binary64 value. The second column wins even if **each label changes by up to $1/4-10^{-16}$**. At the shift $(1/4,-1/4)$ the first column strictly wins. Lean checks both comparisons directly against all refits.
 
-Sections 12–15 of the 21-page manuscript give a rational certificate for a proposed winner, joint label and activation error bounds, and a second test for strict leadership under label changes. For a quick check with Python 3.10 or newer, run
+Sections 12–15 of the manuscript give a rational certificate for a proposed winner, joint label and activation error bounds, and a second test for strict leadership under label changes. For a quick check with Python 3.10 or newer, run
 
 ```sh
 python -B certificates/example.py

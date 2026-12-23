@@ -149,7 +149,7 @@ def main():
     archived_cpu = json.loads((HERE / "cpu.json").read_text(encoding="utf-8"))["results"]
     ranks = {(r["task"], r["seed"]): r["frozen_rank"] for r in archived_cpu
              if r["mode"] == "full" and r["policy"] == "rebuild"}
-    paper = (HERE.parents[1] / "ridge-gains.typ").read_text(encoding="utf-8")
+    paper = (HERE.parents[1] / "paper.tex").read_text(encoding="utf-8")
     protocol = (HERE / "README.md").read_text(encoding="utf-8")
     overview = (HERE.parents[1] / "README.md").read_text(encoding="utf-8")
     timing = {}
@@ -158,9 +158,9 @@ def main():
         for label, full, prefix, ratio, wins, top, t_ratio, t_wins in table:
             device, policy = label.split("/")
             title = {"pilot": "GPU pilot", "cuda": "GPU", "cpu": "CPU"}[device]
-            line = (f"[{title}],[{policy}],[{full:.2f}],[{prefix:.2f}],[{ratio:.3f}],[{wins}],"
-                    f"[{top:.2f}],[{t_ratio:.3f}],[{t_wins}]")
-            assert line in paper, line
+            line = (f"{title} & {policy} & {full:.2f} & {prefix:.2f} & {ratio:.3f} & {wins} & "
+                    f"{top:.2f} & {t_ratio:.3f} & {t_wins}" + r" \\")
+            assert line in paper.splitlines(), line
             if device != "pilot":
                 timing[device, policy] = ratio
             md = (f"| {policy} | {full:.2f} | {prefix:.2f} | {ratio:.3f} | {wins}/16 | "

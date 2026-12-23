@@ -8,13 +8,15 @@ The [MIT License](LICENSE) applies to the project's original Python programs (`*
 
 ## Manuscript and documentation
 
-The project's original [manuscript source](ridge-gains.typ), [paper](output/pdf/ridge-gains.pdf), explanatory prose in the Markdown documentation, and original figures, charts and tables are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en)). This covers the project's presentation of results. The source data have their own provenance below.
+The project's original [LaTeX source](paper.tex), [historical Typst source](ridge-gains.typ), [paper](output/pdf/ridge-gains.pdf), explanatory prose in the Markdown documentation, and original figures, charts and tables are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en)). This covers the project's presentation of results. The source data have their own provenance below.
 
 For attribution, identify the work by title, version or commit and project link. Include the license link, retain applicable notices and credit for earlier changes, and indicate any changes you made. A suggested credit for this edition follows.
 
-> [*Exact Screening and Approximation Limits for Ridge Gains from Partial ReLU Activations*](https://github.com/Myles-Li/ridge-gains), ridge-gains, manuscript of 22 December 2026, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> [*Exact Screening and Approximation Limits for Ridge Gains from Partial ReLU Activations*](https://github.com/Myles-Li/ridge-gains), ridge-gains, v1.3.1 (LaTeX edition of the 22 December 2026 manuscript), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 When adapting a figure or text, add a short description of the changes. For precise provenance, link the commit used.
+
+The manuscript uses the [official JMLR style](https://github.com/JmlrOrg/jmlr-style-file/blob/f413f638b407af76074813f8f88a82a7a5a81e9d/jmlr2e.sty). The [builder](build.py) obtains and verifies the unchanged file separately. The upstream style retains its own terms and is excluded from both grants above. The AI4Math 2.0 starter and original build and PDF checking helpers carry their own [MIT notice](STYLE-LICENSE). The project adapted them for this paper.
 
 ## Records, test inputs and third-party material
 

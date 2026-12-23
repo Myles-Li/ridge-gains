@@ -159,11 +159,11 @@ def summarize(data, archived):
             print(f"  {method} {median(times):.3f} ms, ratio {median(ratios):.3f}, "
                   f"fallback {fallback}, wins {sorted(wins)}")
     if archived:
-        paper = (HERE.parents[1] / "ridge-gains.typ").read_text(encoding="utf-8")
+        paper = (HERE.parents[1] / "paper.tex").read_text(encoding="utf-8")
         text = (HERE / "SCREENING.md").read_text(encoding="utf-8")
         for method, label in zip(METHODS, LABELS):
             cells = [label] + table[method]
-            assert ",".join("[" + c + "]" for c in cells) in paper, cells
+            assert " & ".join(cells) + r" \\" in paper.splitlines(), cells
             assert "| " + " | ".join(cells) + " |" in text, cells
         print("Table 8, fixed-width decisions and replay controls checked.")
 

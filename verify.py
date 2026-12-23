@@ -8,18 +8,30 @@ DATA=ROOT/"benchmark"/"paths.csv"
 EXPECTED="992336959a6ab500456f7344a309d046a35a3f7d6baa26e5d60e156aa86321b7"
 
 def check_source():
-    src=(ROOT/"ridge-gains.typ").read_text(encoding="utf-8")
+    src=(ROOT/"paper.tex").read_text(encoding="utf-8")
     assert not re.search(r'[\u3400-\u9fff]',src)
-    assert not re.search(r'\bauthor\s*:',src,flags=re.I)
-    assert src.count("#pagebreak()")==22
-    assert set(re.findall(r"^#refentry\((\d+),",src,re.M))=={str(i) for i in range(1,22)}
-    assert re.findall(r"^#cap\((\d+)\)\[",src,re.M)==list("123456789")
+    assert not re.search(r"<[a-z]+>|#(?:cap|refs|pagebreak|statement|refentry)\b",src)
+    assert src.count(r"\author{}")==1 and r"pdfauthor={}" in src
+    assert re.findall(r"\\author\{([^}]*)\}",src)==[""]
+    assert r"\usepackage[preprint]{jmlr2e}" in src
+    labels=re.findall(r"\\label\{([^}]+)\}",src)
+    assert len(labels)==len(set(labels))
+    assert set(re.findall(r"\\ref\{([^}]+)\}",src)) <= set(labels)
+    refs=re.findall(r"\\bibitem\[.*?\]\{([^}]+)\}",src)
+    cited=re.findall(r"\\cite(?:yearpar|p|t)(?:\[.*?\])?\{([^}]+)\}",src)
+    assert len(refs)==len(set(refs))==21
+    assert {k for group in cited for k in group.split(",")}==set(refs)
+    for kind, ids in (("sec", [*range(1,17),"A","B","C"]), ("thm",range(1,7)),
+                      ("prop",["B.1","C.1"]), ("tab",range(1,10))):
+        assert [key for key in labels if key.startswith(kind+":") and
+                (kind!="sec" or "." not in key)]==[f"{kind}:{i}" for i in ids]
     # These figures are derived independently from the archived checkpoint times in audit.py.
     for ratio,wtl in [("0.730","11 / 0 / 5"),("0.932","3 / 10 / 3"),
                       ("1.590","10 / 0 / 6"),("1.408","7 / 0 / 9")]:
-        assert f"[{ratio}],[{wtl}]" in src
-    for marker in ("1/(10^7 N^4)","1/(8N)","tau/1000","U_X>=1/12","U_X<=5/N",
-                   "4\\/7 approx 0.571","100\\/151 approx 0.662","484\\/763 approx 0.634"):
+        assert f" & {ratio} & {wtl}" + r" \\" in src
+    for marker in (r"\eta=1/(10^7 N^4)",r"1/(8N)\le r_i\le 1/2",r"\eta=\tau/1000",
+                   r"U_X\ge 1/12",r"U_X\le 5/N",r"4/7 \approx 0.571",
+                   r"100/151 \approx 0.662",r"484/763 \approx 0.634"):
         assert marker in src, marker
 
 def verify():
@@ -72,13 +84,13 @@ def verify_certificates(env,kw):
         assert p.returncode==status and p.stdout.splitlines()==[verdict]*count
     with (evidence/"uci.csv").open(encoding="ascii",newline="") as f:
         rows=list(csv.DictReader(f))
-    src=(ROOT/"ridge-gains.typ").read_text(encoding="utf-8")
+    src=(ROOT/"paper.tex").read_text(encoding="utf-8")
     assert len(rows)==16
     for key,label in [("concrete","Concrete"),("wine","White wine"),("power","Power plant"),("bike","Bike sharing")]:
         part=[r for r in rows if r["dataset"]==key]
         assert sorted(int(r["seed"]) for r in part)==[60,61,62,63]
         totals=[sum(int(r[k]) for r in part) for k in ("m","skips","full_float","joint_ok")]
-        assert f"[{label}],[{totals[0]}],[{totals[1]}],[{totals[2]}],[{totals[3]} / 4]" in src
+        assert f"{label} & {totals[0]} & {totals[1]} & {totals[2]} & {totals[3]} / 4" + r" \\" in src
     assert all(r["n"]=="96" and r["m"]=="16" and r["exact"]=="0" and r["joint_ok"]=="1"
                and r["certified"]==r["float_index"] for r in rows)
     for k in ("select_s","float_s"):
